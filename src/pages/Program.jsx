@@ -1,6 +1,7 @@
 import { useLang } from '../lang.jsx'
 import { LINKS, href } from '../config.js'
 import { Button, Kicker, PageHero, Check } from '../components/ui.jsx'
+import Testimonials from '../components/Testimonials.jsx'
 
 export default function Program() {
   const { t } = useLang()
@@ -62,6 +63,8 @@ export default function Program() {
           </div>
         </div>
       </section>
+
+      <Testimonials t={t.home.testimonials} />
 
       <section className="section">
         <div className="container">

@@ -1,8 +1,9 @@
 import { useState } from 'react'
 import { useLang } from '../lang.jsx'
-import { LINKS, TESTIMONIAL_VIDEOS, href } from '../config.js'
+import { LINKS, href } from '../config.js'
 import { Button, Kicker, Arrow, Check } from '../components/ui.jsx'
-import BlueprintArt from '../components/BlueprintArt.jsx'
+import Testimonials from '../components/Testimonials.jsx'
+import { FounderHeroCard, Portrait } from '../components/Founder.jsx'
 import { Link } from 'react-router-dom'
 
 export default function Home() {
@@ -23,15 +24,21 @@ export default function Home() {
               <Button href={href(LINKS.calculator)} variant="ghost">{h.ctaSecondary}</Button>
             </div>
           </div>
-          <div className="hero-art"><BlueprintArt /></div>
+          <div className="hero-art"><FounderHeroCard f={h.founder} /></div>
         </div>
-        <div className="container stats">
-          {h.stats.map((s) => (
-            <div className="stat" key={s.label}>
-              <span className="stat-value">{s.value}</span>
-              <span className="stat-label">{s.label}</span>
-            </div>
-          ))}
+      </section>
+
+      <section className="proof">
+        <div className="container">
+          <p className="proof-title">{h.proof.title}</p>
+          <div className="proof-grid">
+            {h.proof.items.map((s) => (
+              <div className="proof-item" key={s.label}>
+                <span className="proof-value">{s.value}</span>
+                <span className="proof-label">{s.label}</span>
+              </div>
+            ))}
+          </div>
         </div>
       </section>
 
@@ -49,6 +56,8 @@ export default function Home() {
           </div>
         </div>
       </section>
+
+      <Testimonials t={h.testimonials} />
 
       <section className="section band beliefs-band">
         <div className="container">
@@ -113,6 +122,20 @@ export default function Home() {
         </div>
       </section>
 
+      <section className="section founder-home">
+        <div className="container founder">
+          <Portrait name={h.founder.name} className="portrait-lg" />
+          <div>
+            <Kicker>{h.founder.kicker}</Kicker>
+            <h2 className="h2">{h.founder.name}</h2>
+            <p className="role">{h.founder.role}</p>
+            {h.founder.body.map((p) => <p className="founder-p" key={p}>{p}</p>)}
+            <blockquote className="founder-quote">« {h.founder.quote} »<cite>— {h.founder.name}</cite></blockquote>
+            <Button to="/a-propos" variant="ghost">{h.founder.cta}</Button>
+          </div>
+        </div>
+      </section>
+
       <section className="section">
         <div className="container">
           <div className="community">
@@ -151,21 +174,6 @@ export default function Home() {
         </div>
       </section>
 
-      <section className="section">
-        <div className="container">
-          <Kicker>{h.testimonials.kicker}</Kicker>
-          <h2 className="h2">{h.testimonials.title}</h2>
-          <div className="grid-3">
-            {TESTIMONIAL_VIDEOS.map((url, i) => (
-              <div className="video" key={i}>
-                {url
-                  ? <iframe src={url} title={`${h.testimonials.placeholder} ${i + 1}`} allow="autoplay; fullscreen; picture-in-picture" allowFullScreen loading="lazy" />
-                  : <div className="video-ph"><span className="play" />{h.testimonials.placeholder} {i + 1}</div>}
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
 
       <section className="section band">
         <div className="container faq-grid">

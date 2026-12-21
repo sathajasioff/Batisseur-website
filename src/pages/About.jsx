@@ -1,7 +1,8 @@
 import { useLang } from '../lang.jsx'
-import { FOUNDER_PHOTO } from '../config.js'
+import { Portrait } from '../components/Founder.jsx'
 import { Kicker, PageHero } from '../components/ui.jsx'
 import { FinalCta } from './Home.jsx'
+import Testimonials from '../components/Testimonials.jsx'
 
 export default function About() {
   const { t } = useLang()
@@ -12,13 +13,12 @@ export default function About() {
 
       <section className="section">
         <div className="container founder">
-          <div className="founder-photo">
-            {FOUNDER_PHOTO ? <img src={FOUNDER_PHOTO} alt={a.founder.name} /> : <span>{a.founder.photo}</span>}
-          </div>
+          <Portrait name={a.founder.name} className="portrait-lg" />
           <div>
             <Kicker>{a.founder.kicker}</Kicker>
             <h2 className="h2">{a.founder.name}</h2>
             <p className="role">{a.founder.role}</p>
+            {t.home.founder.body.map((p) => <p className="founder-p" key={p}>{p}</p>)}
             <p className="lead-sm placeholder-text">{a.founder.bio}</p>
           </div>
         </div>
@@ -37,6 +37,8 @@ export default function About() {
           </div>
         </div>
       </section>
+
+      <Testimonials t={t.home.testimonials} />
 
       <FinalCta title={t.home.final.title} body={t.home.final.body} cta={t.home.final.cta} />
     </>

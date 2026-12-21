@@ -132,8 +132,33 @@ export const content = {
       },
       testimonials: {
         kicker: 'Témoignages',
-        title: 'Ils étaient à la conférence.',
+        title: 'Ils étaient à la conférence. Écoute-les.',
+        lead: 'Des participants de nos conférences à Montréal racontent ce qu’ils en ont retiré, dans leurs mots.',
         placeholder: 'Vidéo témoignage',
+        prev: 'Témoignage précédent',
+        next: 'Témoignage suivant',
+      },
+      proof: {
+        title: 'Bâtisseur en chiffres',
+        items: [
+          { value: '175', label: 'participants à la conférence du 4 octobre 2026' },
+          { value: '300', label: 'places à la conférence Niveau 1 Bâtisseur du 28 février 2026' },
+          { value: '250+', label: 'membres dans la communauté gratuite sur Skool' },
+          { value: '7', label: 'témoignages vidéo de participants' },
+        ],
+      },
+      founder: {
+        kicker: 'Ton formateur',
+        name: 'Serujan Kaneshalingam',
+        role: 'Fondateur de Bâtisseur',
+        body: [
+          'Serujan a fondé Bâtisseur pour une raison simple : trop de gens achètent leur premier immeuble sans plan, et restent bloqués des années.',
+          'Il a créé la communauté Niveau 1 Bâtisseur et anime les conférences Bâtisseur à Montréal, avec une approche directe : la structure d’abord, les immeubles ensuite.',
+        ],
+        quote: 'Les banques financent des structures, pas des immeubles.',
+        cta: 'Découvre son histoire',
+        badge: 'Fondateur · Bâtisseur',
+        card: 'Créateur de Niveau 1 Bâtisseur',
       },
       faq: {
         kicker: 'Questions fréquentes',
@@ -403,8 +428,33 @@ export const content = {
       },
       testimonials: {
         kicker: 'Testimonials',
-        title: 'They were at the conference.',
+        title: 'They were at the conference. Hear it from them.',
+        lead: 'Attendees of our Montréal conferences share what they took away, in their own words (in French).',
         placeholder: 'Video testimonial',
+        prev: 'Previous testimonial',
+        next: 'Next testimonial',
+      },
+      proof: {
+        title: 'Bâtisseur by the numbers',
+        items: [
+          { value: '175', label: 'attendees at the October 4, 2026 conference' },
+          { value: '300', label: 'seats at the Niveau 1 Bâtisseur conference, February 28, 2026' },
+          { value: '250+', label: 'members in the free Skool community' },
+          { value: '7', label: 'video testimonials from attendees' },
+        ],
+      },
+      founder: {
+        kicker: 'Your trainer',
+        name: 'Serujan Kaneshalingam',
+        role: 'Founder of Bâtisseur',
+        body: [
+          'Serujan founded Bâtisseur for a simple reason: too many people buy their first property without a plan, and stay stuck for years.',
+          'He created the Niveau 1 Bâtisseur community and leads the Bâtisseur conferences in Montréal, with a direct approach: structure first, properties second.',
+        ],
+        quote: 'Banks finance structures, not buildings.',
+        cta: 'Read his story',
+        badge: 'Founder · Bâtisseur',
+        card: 'Creator of Niveau 1 Bâtisseur',
       },
       faq: {
         kicker: 'FAQ',

@@ -21,9 +21,16 @@ export const LINKS = {
   email: '',
 }
 
-// TODO: paste the 3 video testimonials from the February 2026 conference
-// (YouTube/Vimeo embed URLs). Empty entries show a placeholder card.
-export const TESTIMONIAL_VIDEOS = ['', '', '']
+// Video testimonials from conference participants (hosted on GHL / LeadConnector)
+export const TESTIMONIAL_VIDEOS = [
+  'https://files.leadconnectorhq.com/file/6abea88e1325c552eece6602/testimonial-6-1.mp4',
+  'https://files.leadconnectorhq.com/file/6abea88e17f6f30939b8797a/testimonial-1-1.mp4',
+  'https://files.leadconnectorhq.com/file/6abea88e10ee4f15561c43a1/testimonial-2-1.mp4',
+  'https://files.leadconnectorhq.com/file/6abea88eff15fe1a4a2166dc/testimonial-5-1.mp4',
+  'https://files.leadconnectorhq.com/file/6abea88e8807113c2d250e22/testimonial-3-1.mp4',
+  'https://files.leadconnectorhq.com/file/6aa81f94866e1934949e4fc4/temoignage-14.mp4',
+  'https://files.leadconnectorhq.com/file/6aa81f9449f830e49b1f40b8/temoignage-15.mp4',
+]
 
 // TODO: founder photo (put the file in /public and write its path, e.g. '/serujan.jpg')
 export const FOUNDER_PHOTO = ''
