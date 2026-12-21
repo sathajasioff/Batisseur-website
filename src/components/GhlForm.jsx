@@ -13,7 +13,8 @@ export default function GhlForm({ lang, fallback }) {
         src={src}
         id={`inline-${f.id}`}
         title={f.name}
-        style={{ width: '100%', height: f.height, border: 'none', borderRadius: 12, display: 'block' }}
+        style={{ width: '100%', height: f.height, border: 'none', borderRadius: 12, display: 'block', background: 'transparent' }}
+        allowtransparency="true"
         data-layout="{'id':'INLINE'}"
         data-trigger-type="alwaysShow"
         data-trigger-value=""
