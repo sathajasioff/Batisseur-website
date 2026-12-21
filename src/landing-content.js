@@ -26,6 +26,8 @@ export const landing = {
       cards: {
         score: { title: 'Le Score Bâtisseur', tag: 'Gratuit', rows: ['Cashflow', 'Capital nécessaire', 'Nombre de plex'] },
         event: { title: 'Conférence Bâtisseur', tag: '4 oct. 2026', value: '175', label: 'participants à Montréal' },
+        pill: '175 participants · conférence d’octobre',
+        path: { title: 'Parcours Bâtisseur', tag: 'Étapes 1–4', label: 'De la banque à ton 5e immeuble' },
         quote: 'Les banques financent des structures, pas des immeubles.',
       },
     },
@@ -188,6 +190,8 @@ export const landing = {
       cards: {
         score: { title: 'Le Score Bâtisseur', tag: 'Free', rows: ['Cash flow', 'Capital needed', 'Number of plexes'] },
         event: { title: 'Bâtisseur conference', tag: 'Oct 4, 2026', value: '175', label: 'attendees in Montréal' },
+        pill: '175 attendees · October conference',
+        path: { title: 'Bâtisseur path', tag: 'Steps 1–4', label: 'From the bank to your 5th property' },
         quote: 'Banks finance structures, not buildings.',
       },
     },

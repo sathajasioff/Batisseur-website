@@ -34,8 +34,8 @@ export default function Home() {
   return (
     <>
       {/* Hero */}
-      <section className="hero2">
-        <div className="hero2-panel">
+      <section className="hero3">
+        <div className="hero3-panel">
           <div className="hero2-copy">
             <a className="badge" href={LINKS.skool} {...ext}>
               <b>{L.hero.badge}</b>{L.hero.badgeText}
@@ -54,36 +54,39 @@ export default function Home() {
             </ul>
             <div className="hero2-proof">
               <div className="faces">
-                <img src={img('serujan-portrait.jpg')} alt="" />
-                <img src={img('serujan-stage.jpg')} alt="" />
-                <img src={img('serujan-seated.jpg')} alt="" />
+                <img src={img('award-premier-plex.jpg')} alt="" />
+                <img src={img('award-capital-100k.jpg')} alt="" />
+                <img src={img('award-capital-200k.jpg')} alt="" />
+                <img src={img('award-transformation.jpg')} alt="" />
               </div>
               <div><strong>{L.hero.proofValue}</strong><span>{L.hero.proofText}</span></div>
             </div>
           </div>
 
-          <div className="hero2-visual">
-            <div className="hero2-photo">
-              <img src={img('serujan-portrait.jpg')} alt={L.hero.photoAlt} fetchPriority="high" />
-            </div>
-            <div className="float f-quote">« {L.hero.cards.quote} »</div>
-            <div className="float f-score">
+          <div className="hero3-visual">
+            <div className="hero3-glow" aria-hidden="true" />
+            <img className="hero3-person" src={img('serujan-cutout.webp')} alt={L.hero.photoAlt} fetchPriority="high" width="746" height="1300" />
+            <div className="float h3-pill">{L.hero.cards.pill} <span aria-hidden="true">★</span></div>
+            <div className="float h3-score">
               <div className="f-head"><span>{L.hero.cards.score.title}</span><em>{L.hero.cards.score.tag}</em></div>
-              <ul>{L.hero.cards.score.rows.map((r) => <li key={r}><Check />{r}</li>)}</ul>
+              <div className="h3-progress"><i /></div>
+              <ul>{L.hero.cards.score.rows.map((r, i) => <li key={r} className={i === 2 ? 'is-todo' : ''}><span className="dot" />{r}</li>)}</ul>
             </div>
-            <div className="float f-event">
-              <div className="f-head"><span>{L.hero.cards.event.title}</span><em>{L.hero.cards.event.tag}</em></div>
+            <div className="float h3-path">
+              <div className="f-head"><span>{L.hero.cards.path.title}</span><em>{L.hero.cards.path.tag}</em></div>
               <div className="f-bars">{[38, 52, 44, 66, 58, 92].map((h, i) => <i key={i} style={{ height: `${h}%` }} />)}</div>
-              <p><b>{L.hero.cards.event.value}</b> {L.hero.cards.event.label}</p>
+              <p>↗ {L.hero.cards.path.label}</p>
             </div>
           </div>
         </div>
 
-        <div className="marquee-wrap">
-          <p>{L.marqueeLabel}</p>
-          <div className="marquee" aria-hidden="true">
-            <div className="marquee-track">
-              {[...L.marquee, ...L.marquee].map((m, i) => <span key={i}>{m}</span>)}
+        <div className="wrap">
+          <div className="hero3-bar">
+            <p className="hero3-bar-label"><span aria-hidden="true">✦</span>{L.marqueeLabel}</p>
+            <div className="marquee" aria-hidden="true">
+              <div className="marquee-track">
+                {[...L.marquee, ...L.marquee].map((m, i) => <span key={i}>{m}<b>◆</b></span>)}
+              </div>
             </div>
           </div>
         </div>
