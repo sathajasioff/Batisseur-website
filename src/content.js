@@ -271,6 +271,13 @@ export const content = {
         { value: '175', label: 'participants à la conférence d’octobre 2026' },
         { value: '4', label: 'Bâtisseurs reconnus sur scène en octobre' },
       ],
+      film: {
+        kicker: 'En vidéo',
+        title: ['Vis l’ambiance ', 'd’une conférence Bâtisseur.'],
+        lead: 'Une salle pleine, des conférenciers sur scène et des participants qui repartent avec un plan. 1 min 21 s.',
+        play: 'Lire la vidéo',
+        label: 'Vidéo des conférences Bâtisseur à Montréal',
+      },
       cases: {
         kicker: 'Études de cas',
         title: ['Deux conférences. ', 'Une même approche.'],
@@ -619,6 +626,13 @@ export const content = {
         { value: '175', label: 'attendees at the October 2026 conference' },
         { value: '4', label: 'members recognized on stage in October' },
       ],
+      film: {
+        kicker: 'On video',
+        title: ['Feel the energy ', 'of a Bâtisseur conference.'],
+        lead: 'A full room, speakers on stage and attendees leaving with a plan. 1 min 21 s (in French).',
+        play: 'Play the video',
+        label: 'Video of the Bâtisseur conferences in Montréal',
+      },
       cases: {
         kicker: 'Case studies',
         title: ['Two conferences. ', 'One approach.'],

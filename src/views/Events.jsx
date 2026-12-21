@@ -4,6 +4,7 @@ import { landing } from '../landing-content.js'
 import { LINKS, href } from '../config.js'
 import { Check } from '../components/ui.jsx'
 import Voices from '../components/Voices.jsx'
+import FilmPlayer from '../components/FilmPlayer.jsx'
 import { Eyebrow, Title, Pill, Awards, FinalCta } from './Home.jsx'
 
 const img = (name) => `/img/${name}`
@@ -36,6 +37,16 @@ export default function Events() {
           <div className="stats2 ev-stats">
             {e.stats.map((s) => <div key={s.label}><strong>{s.value}</strong><span>{s.label}</span></div>)}
           </div>
+        </div>
+      </section>
+
+      <section className="sec film-sec" id="video">
+        <div className="wrap">
+          <div className="sec-head">
+            <div><Eyebrow>{e.film.kicker}</Eyebrow><Title parts={e.film.title} /></div>
+            <p>{e.film.lead}</p>
+          </div>
+          <FilmPlayer src="/video/conference-batisseur.mp4" poster="/video/conference-batisseur-poster.jpg" label={e.film.label} play={e.film.play} />
         </div>
       </section>
 

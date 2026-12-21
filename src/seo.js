@@ -168,6 +168,17 @@ export function jsonLd(lang, path) {
   }
   if (path === '/conferences') {
     graph.push(...events(lang))
+    graph.push({
+      '@type': 'VideoObject',
+      name: lang === 'fr' ? 'Les conférences Bâtisseur à Montréal' : 'Bâtisseur conferences in Montréal',
+      description: t.events.film.lead,
+      thumbnailUrl: `${SITE_URL}/video/conference-batisseur-poster.jpg`,
+      contentUrl: `${SITE_URL}/video/conference-batisseur.mp4`,
+      uploadDate: '2026-12-21',
+      duration: 'PT1M21S',
+      inLanguage: 'fr-CA',
+      publisher: { '@id': ORG_ID },
+    })
     graph.push(breadcrumb(lang, path, t.nav.events))
   }
   if (path === '/a-propos') {
