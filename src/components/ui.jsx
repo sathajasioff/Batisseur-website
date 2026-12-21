@@ -25,8 +25,10 @@ export function PageHero({ eyebrow, title, lead, children }) {
   return (
     <section className="page-hero">
       <div className="container">
-        <Kicker>{eyebrow}</Kicker>
-        <h1 className="page-title">{title}</h1>
+        <h1 className="h1-wrap">
+          <span className="kicker"><span className="kicker-dot" />{eyebrow}</span>
+          <span className="page-title">{title}</span>
+        </h1>
         {lead && <p className="lead">{lead}</p>}
         {children && <div className="hero-actions">{children}</div>}
       </div>

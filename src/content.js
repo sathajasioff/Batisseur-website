@@ -177,6 +177,14 @@ export const content = {
             a: 'C’est le but. On parle des vraies étapes d’un premier duplex ou triplex : financement, évaluation d’une propriété, planification et erreurs à éviter.',
           },
           {
+            q: 'Combien faut-il de mise de fonds pour acheter un plex?',
+            a: 'Ça dépend du nombre de logements, de si tu habites l’immeuble et de ton dossier. Les règles changent entre un duplex, un triplex et un 5 logements et plus. On t’aide à calculer ce qui s’applique à ta situation avant de chercher.',
+          },
+          {
+            q: 'Duplex ou triplex : lequel choisir comme premier immeuble?',
+            a: 'Il n’y a pas de bonne réponse universelle. Ça dépend de ton budget, de si tu veux y habiter et du cashflow visé. On t’apprend à comparer les deux avec les bons chiffres.',
+          },
+          {
             q: 'La communauté Niveau 1 Bâtisseur est vraiment gratuite?',
             a: 'Oui. Tu rejoins la communauté sur Skool gratuitement, sans carte de crédit.',
           },
@@ -197,7 +205,7 @@ export const content = {
       },
     },
     program: {
-      eyebrow: 'Le programme',
+      eyebrow: 'Programme pour acheter ton premier plex',
       title: 'Bâtisseur Blueprint',
       lead: 'Un plan étape par étape, de la qualification bancaire à ton 5e immeuble.',
       cta: 'Réserve un appel',
@@ -251,7 +259,7 @@ export const content = {
       },
     },
     events: {
-      eyebrow: 'Conférences Bâtisseur',
+      eyebrow: 'Conférences immobilières gratuites à Montréal',
       title: ['Apprends en personne. ', 'Repars avec un plan.'],
       lead: 'Nos conférences gratuites à Montréal te montrent comment acheter un premier immeuble à revenus : financement, évaluation, planification et erreurs à éviter. En personne, avec tes questions.',
       primary: 'Avertis-moi de la prochaine date',
@@ -322,7 +330,7 @@ export const content = {
       },
     },
     about: {
-      eyebrow: 'À propos',
+      eyebrow: 'À propos de Bâtisseur',
       title: 'Bâtisseur donne aux futurs investisseurs la clarté pour passer à l’action.',
       lead: 'On t’aide à acheter ton premier immeuble à revenus et à bâtir ta richesse à long terme, avec les connaissances, la clarté et la confiance qu’il faut.',
       founder: {
@@ -517,6 +525,14 @@ export const content = {
             a: 'That’s the point. We cover the real steps of a first duplex or triplex: financing, evaluating a property, planning and mistakes to avoid.',
           },
           {
+            q: 'How much down payment do I need to buy a plex?',
+            a: 'It depends on the number of units, whether you live in the building and your file. The rules differ between a duplex, a triplex and 5+ units. We help you work out what applies to your situation before you start looking.',
+          },
+          {
+            q: 'Duplex or triplex: which should be my first property?',
+            a: 'There is no universal answer. It depends on your budget, whether you want to live there and the cash flow you aim for. We teach you to compare both with the right numbers.',
+          },
+          {
             q: 'Is the Niveau 1 Bâtisseur community really free?',
             a: 'Yes. You join the community on Skool for free, with no credit card.',
           },
@@ -537,7 +553,7 @@ export const content = {
       },
     },
     program: {
-      eyebrow: 'The program',
+      eyebrow: 'Program to buy your first plex',
       title: 'Bâtisseur Blueprint',
       lead: 'A step-by-step plan, from bank qualification to your 5th property.',
       cta: 'Book a call',
@@ -591,7 +607,7 @@ export const content = {
       },
     },
     events: {
-      eyebrow: 'Bâtisseur conferences',
+      eyebrow: 'Free real estate conferences in Montréal',
       title: ['Learn in person. ', 'Leave with a plan.'],
       lead: 'Our free conferences in Montréal show you how to buy a first income property: financing, evaluation, planning and mistakes to avoid. In person, with your questions.',
       primary: 'Notify me of the next date',
@@ -662,7 +678,7 @@ export const content = {
       },
     },
     about: {
-      eyebrow: 'About',
+      eyebrow: 'About Bâtisseur',
       title: 'Bâtisseur gives aspiring investors the clarity to take action.',
       lead: 'We help you buy your first income property and build long-term wealth, with the knowledge, clarity and confidence it takes.',
       founder: {

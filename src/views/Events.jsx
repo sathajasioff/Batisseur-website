@@ -18,8 +18,10 @@ export default function Events() {
         <div className="wrap">
           <div className="ev-hero-grid">
             <div>
-              <Eyebrow>{e.eyebrow}</Eyebrow>
-              <Title parts={e.title} as="h1" className="display" />
+              <h1 className="h1-wrap">
+                <span className="eyebrow"><span />{e.eyebrow}</span>
+                <span className="display">{e.title[0]}<em>{e.title[1]}</em></span>
+              </h1>
               <p className="lead2">{e.lead}</p>
               <div className="row-btns">
                 <Pill href={href(LINKS.nextEventList)}>{e.primary}</Pill>

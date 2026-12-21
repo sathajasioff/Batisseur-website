@@ -10,38 +10,38 @@ export const ROUTES = ['/', '/programme', '/conferences', '/a-propos']
 const PAGES = {
   fr: {
     '/': {
-      title: 'Bâtisseur | Formation en investissement immobilier à Montréal',
-      description: 'Achète ton premier immeuble à revenus avec un plan clair : financement, analyse de plex et structure. Communauté gratuite, conférences à Montréal et Bâtisseur Blueprint.',
+      title: 'Acheter ton premier plex : formation immobilière | Bâtisseur',
+      description: 'Apprends à acheter ton premier plex (duplex, triplex) à Montréal : mise de fonds, financement, analyse et structure. Communauté gratuite et conférences.',
     },
     '/programme': {
-      title: 'Bâtisseur Blueprint | Programme pour acheter ton premier plex',
-      description: 'Le Bâtisseur Blueprint : un plan étape par étape, de la qualification bancaire à ton 5e immeuble. Pour premiers acheteurs et propriétaires au Québec.',
+      title: 'Programme pour acheter un plex au Québec | Bâtisseur Blueprint',
+      description: 'Le Bâtisseur Blueprint : un plan étape par étape pour acheter ton premier plex, de la qualification bancaire à ton 5e immeuble. Réserve un appel.',
     },
     '/conferences': {
-      title: 'Conférences immobilières gratuites à Montréal | Bâtisseur',
-      description: 'Conférences gratuites en personne à Montréal pour apprendre à acheter un premier duplex ou triplex : financement, analyse et erreurs à éviter. 175 participants en octobre 2026.',
+      title: 'Conférence immobilière gratuite à Montréal | Bâtisseur',
+      description: 'Conférences gratuites à Montréal pour apprendre à acheter un duplex ou un triplex : financement, mise de fonds, erreurs à éviter. 175 participants en 2026.',
     },
     '/a-propos': {
-      title: 'Serujan Kaneshalingam, fondateur de Bâtisseur | À propos',
-      description: 'Bâtisseur aide les futurs investisseurs à acheter leur premier immeuble à revenus avec clarté. Rencontre Serujan Kaneshalingam, fondateur et formateur à Montréal.',
+      title: 'Serujan Kaneshalingam, formateur en immobilier | Bâtisseur',
+      description: 'Rencontre Serujan Kaneshalingam, fondateur de Bâtisseur : formation pour acheter son premier immeuble à revenus à Montréal, avec un plan clair.',
     },
   },
   en: {
     '/': {
-      title: 'Bâtisseur | Real Estate Investment Education in Montréal',
-      description: 'Buy your first income property with a clear plan: financing, plex analysis and structure. Free community, conferences in Montréal and the Bâtisseur Blueprint.',
+      title: 'Buy Your First Plex in Montréal | Bâtisseur',
+      description: 'Learn how to buy your first plex (duplex, triplex) in Montréal: down payment, financing, analysis and structure. Free community and conferences.',
     },
     '/programme': {
-      title: 'Bâtisseur Blueprint | Program to Buy Your First Plex',
-      description: 'The Bâtisseur Blueprint: a step-by-step plan from bank qualification to your 5th property. For first-time buyers and owners in Québec.',
+      title: 'Program to Buy a Plex in Québec | Bâtisseur Blueprint',
+      description: 'The Bâtisseur Blueprint: a step-by-step plan to buy your first plex, from bank qualification to your 5th property. Book a call.',
     },
     '/conferences': {
-      title: 'Free Real Estate Conferences in Montréal | Bâtisseur',
-      description: 'Free in-person conferences in Montréal to learn how to buy a first duplex or triplex: financing, analysis and mistakes to avoid. 175 attendees in October 2026.',
+      title: 'Free Real Estate Conference in Montréal | Bâtisseur',
+      description: 'Free conferences in Montréal to learn how to buy a duplex or triplex: financing, down payment, mistakes to avoid. 175 attendees in 2026.',
     },
     '/a-propos': {
-      title: 'Serujan Kaneshalingam, Founder of Bâtisseur | About',
-      description: 'Bâtisseur helps aspiring investors buy their first income property with clarity. Meet Serujan Kaneshalingam, founder and trainer in Montréal.',
+      title: 'Serujan Kaneshalingam, Real Estate Educator | Bâtisseur',
+      description: 'Meet Serujan Kaneshalingam, founder of Bâtisseur: education to buy your first income property in Montréal, with a clear plan.',
     },
   },
 }

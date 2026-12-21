@@ -48,6 +48,11 @@ button { font-family: inherit; }
 .lead2, .lead { font-size: 18px; color: var(--muted); max-width: 54ch; margin-top: 24px; }
 .lead-sm { font-size: 17px; color: var(--muted); max-width: 52ch; margin-bottom: 28px; }
 
+/* H1 = keyword eyebrow + display headline */
+.h1-wrap { margin: 0; font-weight: 400; }
+.h1-wrap > .eyebrow, .h1-wrap > .kicker { display: flex; width: fit-content; }
+.h1-wrap > .display, .h1-wrap > .page-title { display: block; }
+
 /* Pills (buttons) */
 .pill { display: inline-flex; align-items: center; gap: 14px; padding: 7px 7px 7px 22px; border-radius: 999px; font-weight: 500; font-size: 15px; border: 1px solid transparent; transition: transform .2s, background .2s, border-color .2s; white-space: nowrap; }
 .pill-ico { width: 34px; height: 34px; border-radius: 50%; display: grid; place-items: center; flex: none; transition: transform .25s; }

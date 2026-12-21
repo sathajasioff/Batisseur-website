@@ -40,7 +40,10 @@ export default function Home() {
             <a className="badge" href={LINKS.skool} {...ext}>
               <b>{L.hero.badge}</b>{L.hero.badgeText}
             </a>
-            <Title parts={L.hero.title} as="h1" className="display" />
+            <h1 className="h1-wrap">
+              <span className="eyebrow"><span />{L.hero.h1}</span>
+              <span className="display">{L.hero.title[0]}<em>{L.hero.title[1]}</em></span>
+            </h1>
             <p className="lead2">{L.hero.lead}</p>
             <div className="row-btns">
               <Pill href={href(LINKS.bookCall)}>{L.hero.primary}</Pill>
