@@ -6,12 +6,13 @@ import Voices from '../components/Voices.jsx'
 import { landing } from '../landing-content.js'
 
 export default function Program() {
+  const { book } = useLang()
   const { t, lang } = useLang()
   const p = t.program
   return (
     <>
       <PageHero eyebrow={p.eyebrow} title={p.title} lead={p.lead}>
-        <Button href={href(LINKS.bookCall)}>{p.cta}</Button>
+        <Button href={book}>{p.cta}</Button>
         <Button href={href(LINKS.calculator)} variant="ghost">{p.ctaSecondary}</Button>
       </PageHero>
 
@@ -73,7 +74,7 @@ export default function Program() {
           <div className="final">
             <h2 className="h2">{p.deposit.title}</h2>
             <p className="lead-sm">{p.deposit.body}</p>
-            <Button href={href(LINKS.bookCall)}>{p.deposit.cta}</Button>
+            <Button href={book}>{p.deposit.cta}</Button>
           </div>
         </div>
       </section>

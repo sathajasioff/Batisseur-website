@@ -160,6 +160,15 @@ export const landing = {
       sideBody: 'Écris-nous ou réserve un appel, on te répond.',
       sideCta: 'Réserve un appel',
     },
+    contact: {
+      kicker: 'Contact',
+      title: ['Parle avec ', 'l’équipe Bâtisseur.'],
+      body: 'Dis-nous où tu en es dans ton projet. On te revient avec la prochaine étape qui a du sens pour toi : la communauté, une conférence ou un appel pour le Blueprint.',
+      points: ['Réponse de l’équipe Bâtisseur', 'Sans engagement', 'Tes infos restent confidentielles'],
+      place: 'Montréal, Québec',
+      pending: 'Le formulaire arrive bientôt. En attendant, rejoins la communauté gratuite.',
+      pendingCta: 'Rejoins la communauté',
+    },
     closing: {
       kicker: 'Bâtis ce qui vient ensuite',
       title: ['Une structure claire. Des décisions confiantes. ', 'Un plan qui avance.'],
@@ -323,6 +332,15 @@ export const landing = {
       sideTitle: 'Still have questions?',
       sideBody: 'Write to us or book a call, we’ll get back to you.',
       sideCta: 'Book a call',
+    },
+    contact: {
+      kicker: 'Contact',
+      title: ['Talk with ', 'the Bâtisseur team.'],
+      body: 'Tell us where you are in your project. We’ll get back to you with the next step that makes sense: the community, a conference or a call about the Blueprint.',
+      points: ['A reply from the Bâtisseur team', 'No commitment', 'Your information stays confidential'],
+      place: 'Montréal, Québec',
+      pending: 'The form is coming soon. In the meantime, join the free community.',
+      pendingCta: 'Join the community',
     },
     closing: {
       kicker: 'Build what comes next',

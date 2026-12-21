@@ -6,6 +6,7 @@ import { LINKS, href } from '../config.js'
 import { Arrow } from './ui.jsx'
 
 export default function Footer() {
+  const { book } = useLang()
   const { t, lang, lp } = useLang()
   const C = landing[lang].closing
   return (
@@ -16,7 +17,7 @@ export default function Footer() {
             <p className="eyebrow is-light"><span />{C.kicker}</p>
             <h2 className="h2">{C.title[0]}<em>{C.title[1]}</em></h2>
           </div>
-          <a className="pill pill-green" href={href(LINKS.bookCall)}>{C.cta}<span className="pill-ico"><Arrow /></span></a>
+          <a className="pill pill-green" href={book}>{C.cta}<span className="pill-ico"><Arrow /></span></a>
         </div>
         <div className="footer2-grid">
           <div>

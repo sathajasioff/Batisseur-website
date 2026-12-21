@@ -8,6 +8,7 @@ import { LINKS, href } from '../config.js'
 import { Logo, Arrow } from './ui.jsx'
 
 export default function Header() {
+  const { book } = useLang()
   const { t, lang, lp, home, alternate } = useLang()
   const L = landing[lang]
   const [open, setOpen] = useState(false)
@@ -42,7 +43,7 @@ export default function Header() {
         <div className="header-actions">
           <a className="members-link" href={LINKS.members} target="_blank" rel="noopener">{t.nav.members}</a>
           <Link className="lang-btn" href={alternate} hrefLang={lang === 'fr' ? 'en-CA' : 'fr-CA'} aria-label={t.nav.langLabel}>{t.nav.lang}</Link>
-          <a className="pill pill-dark pill-sm header-cta" href={href(LINKS.bookCall)}>{t.nav.cta}<span className="pill-ico"><Arrow /></span></a>
+          <a className="pill pill-dark pill-sm header-cta" href={book}>{t.nav.cta}<span className="pill-ico"><Arrow /></span></a>
           <button className="menu-btn" onClick={() => setOpen((o) => !o)} aria-expanded={open} aria-label={t.nav.menu}>
             <span /><span />
           </button>
@@ -52,7 +53,7 @@ export default function Header() {
         {render('mobile-link')}
         <Link href={lp('/programme')} className="mobile-link">{t.nav.program}</Link>
         <a href={LINKS.members} target="_blank" rel="noopener" className="mobile-link">{t.nav.members}</a>
-        <a className="pill pill-dark" href={href(LINKS.bookCall)}>{t.nav.cta}<span className="pill-ico"><Arrow /></span></a>
+        <a className="pill pill-dark" href={book}>{t.nav.cta}<span className="pill-ico"><Arrow /></span></a>
       </div>
     </header>
   )

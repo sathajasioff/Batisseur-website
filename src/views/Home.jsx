@@ -7,6 +7,7 @@ import { LINKS, href } from '../config.js'
 import { Arrow, Check } from '../components/ui.jsx'
 import Icon from '../components/Icon.jsx'
 import Voices from '../components/Voices.jsx'
+import GhlForm from '../components/GhlForm.jsx'
 
 const img = (name) => `/img/${name}`
 
@@ -28,6 +29,7 @@ export function Pill({ to, href: url, children, variant = 'dark', ...rest }) {
 const ext = { target: '_blank', rel: 'noopener' }
 
 export default function Home() {
+  const { book } = useLang()
   const { t, lang } = useLang()
   const L = landing[lang]
 
@@ -46,7 +48,7 @@ export default function Home() {
             </h1>
             <p className="lead2">{L.hero.lead}</p>
             <div className="row-btns">
-              <Pill href={href(LINKS.bookCall)}>{L.hero.primary}</Pill>
+              <Pill href={book}>{L.hero.primary}</Pill>
               <Pill href={LINKS.skool} variant="light" {...ext}>{L.hero.secondary}</Pill>
             </div>
             <ul className="checks">
@@ -159,7 +161,7 @@ export default function Home() {
               </article>
             ))}
           </div>
-          <div className="center"><Pill href={href(LINKS.bookCall)} variant="green">{L.approach.cta}</Pill></div>
+          <div className="center"><Pill href={book} variant="green">{L.approach.cta}</Pill></div>
         </div>
       </section>
 
@@ -257,7 +259,7 @@ export default function Home() {
             <Title parts={L.cta.title} />
             <p>{L.cta.body}</p>
             <div className="row-btns center">
-              <Pill href={href(LINKS.bookCall)} variant="green">{L.cta.primary}</Pill>
+              <Pill href={book} variant="green">{L.cta.primary}</Pill>
               <Pill href={LINKS.skool} variant="ghost" {...ext}>{L.cta.secondary}</Pill>
             </div>
           </div>
@@ -273,11 +275,39 @@ export default function Home() {
             <div className="faq-side">
               <h4>{L.faq.sideTitle}</h4>
               <p>{L.faq.sideBody}</p>
-              <Pill href={href(LINKS.bookCall)}>{L.faq.sideCta}</Pill>
+              <Pill href={book}>{L.faq.sideCta}</Pill>
             </div>
           </div>
           <div className="faq2-list">
             {t.home.faq.items.map((f, i) => <FaqItem key={f.q} {...f} defaultOpen={i === 0} />)}
+          </div>
+        </div>
+      </section>
+
+      {/* Contact (GHL form) */}
+      <section className="sec sec-alt" id="contact">
+        <div className="wrap contact2">
+          <div>
+            <Eyebrow>{L.contact.kicker}</Eyebrow>
+            <Title parts={L.contact.title} />
+            <p className="contact2-body">{L.contact.body}</p>
+            <ul className="contact2-points">{L.contact.points.map((p) => <li key={p}><Check />{p}</li>)}</ul>
+            <div className="contact2-meta">
+              <span>{L.contact.place}</span>
+              <a href={LINKS.instagram} target="_blank" rel="noopener">@batisseur.immo</a>
+              {LINKS.email && <a href={`mailto:${LINKS.email}`}>{LINKS.email}</a>}
+            </div>
+          </div>
+          <div className="contact2-form">
+            <GhlForm
+              lang={lang}
+              fallback={
+                <div className="contact2-pending">
+                  <p>{L.contact.pending}</p>
+                  <Pill href={LINKS.skool} {...ext}>{L.contact.pendingCta}</Pill>
+                </div>
+              }
+            />
           </div>
         </div>
       </section>
@@ -318,13 +348,14 @@ export function Awards({ A }) {
 }
 
 export function FinalCta({ title, body, cta }) {
+  const { book } = useLang()
   return (
     <section className="sec">
       <div className="wrap">
         <div className="cta2">
           <h2 className="h2">{title}</h2>
           <p>{body}</p>
-          <div className="row-btns center"><Pill href={href(LINKS.bookCall)} variant="green">{cta}</Pill></div>
+          <div className="row-btns center"><Pill href={book} variant="green">{cta}</Pill></div>
         </div>
       </div>
     </section>

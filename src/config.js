@@ -36,3 +36,11 @@ export const TESTIMONIAL_VIDEOS = [
 export const FOUNDER_PHOTO = '/img/serujan-portrait.jpg'
 
 export const href = (url) => url || '#'
+
+// GoHighLevel forms (one per language).
+// Paste the form ID from GHL (Sites → Forms → Integrate → the id in the iframe src,
+// e.g. https://api.leadconnectorhq.com/widget/form/AbC123 → 'AbC123'), and the height GHL shows.
+export const GHL_FORMS = {
+  fr: { id: '', height: 760, name: 'Bâtisseur — Contact (FR)' },
+  en: { id: '', height: 760, name: 'Bâtisseur — Contact (EN)' },
+}

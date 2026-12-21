@@ -2,6 +2,7 @@
 import { createContext, useContext } from 'react'
 import { usePathname } from 'next/navigation'
 import { content } from './content.js'
+import { LINKS } from './config.js'
 
 const LangContext = createContext(null)
 
@@ -14,8 +15,10 @@ export function LangProvider({ lang, children }) {
   const alternate = lang === 'en'
     ? (pathname.replace(/^\/en(?=\/|$)/, '') || '/')
     : (pathname === '/' ? '/en' : '/en' + pathname)
+  // "Réserve un appel" goes to the booking link, or to the contact form until one is set
+  const book = LINKS.bookCall || (home === '/' ? '/#contact' : `${home}#contact`)
   return (
-    <LangContext.Provider value={{ lang, t: content[lang], lp, home, alternate }}>
+    <LangContext.Provider value={{ lang, t: content[lang], lp, home, alternate, book }}>
       {children}
     </LangContext.Provider>
   )
