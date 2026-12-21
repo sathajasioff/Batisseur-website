@@ -25,11 +25,11 @@ export default function GhlForm({ lang, fallback }) {
         data-height={f.height}
         data-layout-iframe-id={`inline-${f.id}`}
         data-form-id={f.id}
-        data-cookie-consent="true"
-        data-cookie-consent-provider="auto"
-        loading="lazy"
       />
-      <Script src={`${GHL_HOST}/js/form_embed.js`} strategy="lazyOnload" />
+      <p className="ghl-fallback">
+        <a href={src} target="_blank" rel="noopener">{lang === 'fr' ? 'Le formulaire ne s’affiche pas? Ouvre-le ici' : 'Form not showing? Open it here'} ↗</a>
+      </p>
+      <Script src={`${GHL_HOST}/js/form_embed.js`} strategy="afterInteractive" />
     </>
   )
 }
