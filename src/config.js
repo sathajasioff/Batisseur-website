@@ -37,10 +37,9 @@ export const FOUNDER_PHOTO = '/img/serujan-portrait.jpg'
 
 export const href = (url) => url || '#'
 
-// GoHighLevel forms (one per language).
-// Paste the form ID from GHL (Sites → Forms → Integrate → the id in the iframe src,
-// e.g. https://api.leadconnectorhq.com/widget/form/AbC123 → 'AbC123'), and the height GHL shows.
+// GoHighLevel forms (one per language), served from the white-label domain.
+export const GHL_HOST = 'https://links.leadgenprime.com'
 export const GHL_FORMS = {
-  fr: { id: '', height: 760, name: 'Bâtisseur — Contact (FR)' },
-  en: { id: '', height: 760, name: 'Bâtisseur — Contact (EN)' },
+  fr: { id: 'tQO83ZCw6CKWxQTVhPSw', height: 793, name: 'Batisseur Website form FR' },
+  en: { id: 'vFolfxI4bFF6icuu4lAE', height: 745, name: 'Batisseur Website form EN' },
 }
