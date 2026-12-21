@@ -1,33 +1,45 @@
 import { Link } from 'react-router-dom'
 import { useLang } from '../lang.jsx'
+import { landing } from '../landing-content.js'
 import { LINKS, href } from '../config.js'
+import { Arrow } from './ui.jsx'
 
 export default function Footer() {
-  const { t } = useLang()
+  const { t, lang } = useLang()
+  const C = landing[lang].closing
   return (
-    <footer className="footer">
-      <div className="container footer-grid">
-        <div>
-          <img src={`${import.meta.env.BASE_URL}logo-full.png`} alt="Bâtisseur" className="footer-logo" />
-          <p className="footer-tag">{t.footer.tagline}</p>
+    <footer className="footer2">
+      <div className="wrap">
+        <div className="closing">
+          <div>
+            <p className="eyebrow is-light"><span />{C.kicker}</p>
+            <h2 className="h2">{C.title[0]}<em>{C.title[1]}</em></h2>
+          </div>
+          <a className="pill pill-green" href={href(LINKS.bookCall)}>{C.cta}<span className="pill-ico"><Arrow /></span></a>
         </div>
-        <div>
-          <p className="footer-h">{t.footer.explore}</p>
-          <Link to="/programme">{t.nav.program}</Link>
-          <Link to="/conferences">{t.nav.events}</Link>
-          <Link to="/a-propos">{t.nav.about}</Link>
+        <div className="footer2-grid">
+          <div>
+            <img src={`${import.meta.env.BASE_URL}logo-full-white.png`} alt="Bâtisseur" className="footer-logo" />
+            <p className="footer-tag">{t.footer.tagline}</p>
+          </div>
+          <div>
+            <p className="footer-h">{t.footer.explore}</p>
+            <Link to="/programme">{t.nav.program}</Link>
+            <Link to="/conferences">{t.nav.events}</Link>
+            <Link to="/a-propos">{t.nav.about}</Link>
+          </div>
+          <div>
+            <p className="footer-h">{t.footer.follow}</p>
+            <a href={LINKS.skool} target="_blank" rel="noopener">Skool · Niveau 1 Bâtisseur</a>
+            <a href={href(LINKS.instagram)}>Instagram</a>
+            <a href={href(LINKS.facebook)}>Facebook</a>
+            {LINKS.email && <a href={`mailto:${LINKS.email}`}>{LINKS.email}</a>}
+          </div>
         </div>
-        <div>
-          <p className="footer-h">{t.footer.follow}</p>
-          <a href={LINKS.skool} target="_blank" rel="noopener">Skool · Niveau 1 Bâtisseur</a>
-          <a href={href(LINKS.instagram)}>Instagram</a>
-          <a href={href(LINKS.facebook)}>Facebook</a>
-          {LINKS.email && <a href={`mailto:${LINKS.email}`}>{LINKS.email}</a>}
+        <div className="footer2-bottom">
+          <p className="disclaimer">{t.footer.disclaimer}</p>
+          <p>© {new Date().getFullYear()} Bâtisseur. {t.footer.rights}</p>
         </div>
-      </div>
-      <div className="container footer-bottom">
-        <p className="disclaimer">{t.footer.disclaimer}</p>
-        <p>© {new Date().getFullYear()} Bâtisseur. {t.footer.rights}</p>
       </div>
     </footer>
   )

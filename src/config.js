@@ -33,6 +33,6 @@ export const TESTIMONIAL_VIDEOS = [
 ]
 
 // TODO: founder photo (put the file in /public and write its path, e.g. '/serujan.jpg')
-export const FOUNDER_PHOTO = ''
+export const FOUNDER_PHOTO = '/img/serujan-portrait.jpg'
 
 export const href = (url) => url || '#'

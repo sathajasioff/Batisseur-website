@@ -1,201 +1,329 @@
-import { useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
+import { Link, useLocation } from 'react-router-dom'
 import { useLang } from '../lang.jsx'
-import { LINKS, href } from '../config.js'
-import { Button, Kicker, Arrow, Check } from '../components/ui.jsx'
-import Testimonials from '../components/Testimonials.jsx'
-import { FounderHeroCard, Portrait } from '../components/Founder.jsx'
-import { Link } from 'react-router-dom'
+import { landing } from '../landing-content.js'
+import { LINKS, TESTIMONIAL_VIDEOS, href } from '../config.js'
+import { Arrow, Check } from '../components/ui.jsx'
+import Icon from '../components/Icon.jsx'
+
+const img = (name) => `${import.meta.env.BASE_URL}img/${name}`
+
+export function Eyebrow({ children, light }) {
+  return <p className={`eyebrow ${light ? 'is-light' : ''}`}><span />{children}</p>
+}
+
+export function Title({ parts, as: Tag = 'h2', className = 'h2' }) {
+  return <Tag className={className}>{parts[0]}<em>{parts[1]}</em></Tag>
+}
+
+export function Pill({ to, href: url, children, variant = 'dark', ...rest }) {
+  const inner = <>{children}<span className="pill-ico"><Arrow /></span></>
+  if (to) return <Link className={`pill pill-${variant}`} to={to} {...rest}>{inner}</Link>
+  return <a className={`pill pill-${variant}`} href={url || '#'} {...rest}>{inner}</a>
+}
+
+const ext = { target: '_blank', rel: 'noopener' }
 
 export default function Home() {
-  const { t } = useLang()
-  const h = t.home
+  const { t, lang } = useLang()
+  const L = landing[lang]
+  const { state } = useLocation()
+
+  useEffect(() => {
+    if (state?.scrollTo) {
+      const el = document.getElementById(state.scrollTo)
+      if (el) setTimeout(() => el.scrollIntoView({ behavior: 'smooth' }), 60)
+    }
+  }, [state])
+
   return (
     <>
-      <section className="hero">
-        <div className="container hero-grid">
-          <div className="hero-copy">
-            <Kicker>{h.eyebrow}</Kicker>
-            <h1 className="hero-title">
-              {h.title[0]}<em>{h.title[1]}</em>{h.title[2]}
-            </h1>
-            <p className="lead">{h.lead}</p>
-            <div className="hero-actions">
-              <Button to="/programme">{h.ctaPrimary}</Button>
-              <Button href={href(LINKS.calculator)} variant="ghost">{h.ctaSecondary}</Button>
+      {/* Hero */}
+      <section className="hero2">
+        <div className="hero2-panel">
+          <div className="hero2-copy">
+            <a className="badge" href={LINKS.skool} {...ext}>
+              <b>{L.hero.badge}</b>{L.hero.badgeText}
+            </a>
+            <Title parts={L.hero.title} as="h1" className="display" />
+            <p className="lead2">{L.hero.lead}</p>
+            <div className="row-btns">
+              <Pill href={href(LINKS.bookCall)}>{L.hero.primary}</Pill>
+              <Pill href={LINKS.skool} variant="light" {...ext}>{L.hero.secondary}</Pill>
             </div>
-          </div>
-          <div className="hero-art"><FounderHeroCard f={h.founder} /></div>
-        </div>
-      </section>
-
-      <section className="proof">
-        <div className="container">
-          <p className="proof-title">{h.proof.title}</p>
-          <div className="proof-grid">
-            {h.proof.items.map((s) => (
-              <div className="proof-item" key={s.label}>
-                <span className="proof-value">{s.value}</span>
-                <span className="proof-label">{s.label}</span>
+            <ul className="checks">
+              {L.hero.checks.map((c) => <li key={c}><Check />{c}</li>)}
+            </ul>
+            <div className="hero2-proof">
+              <div className="faces">
+                <img src={img('serujan-portrait.jpg')} alt="" />
+                <img src={img('serujan-stage.jpg')} alt="" />
+                <img src={img('serujan-seated.jpg')} alt="" />
               </div>
-            ))}
+              <div><strong>{L.hero.proofValue}</strong><span>{L.hero.proofText}</span></div>
+            </div>
+          </div>
+
+          <div className="hero2-visual">
+            <div className="hero2-photo">
+              <img src={img('serujan-portrait.jpg')} alt={L.hero.photoAlt} />
+            </div>
+            <div className="float f-quote">« {L.hero.cards.quote} »</div>
+            <div className="float f-score">
+              <div className="f-head"><span>{L.hero.cards.score.title}</span><em>{L.hero.cards.score.tag}</em></div>
+              <ul>{L.hero.cards.score.rows.map((r) => <li key={r}><Check />{r}</li>)}</ul>
+            </div>
+            <div className="float f-event">
+              <div className="f-head"><span>{L.hero.cards.event.title}</span><em>{L.hero.cards.event.tag}</em></div>
+              <div className="f-bars">{[38, 52, 44, 66, 58, 92].map((h, i) => <i key={i} style={{ height: `${h}%` }} />)}</div>
+              <p><b>{L.hero.cards.event.value}</b> {L.hero.cards.event.label}</p>
+            </div>
           </div>
         </div>
-      </section>
 
-      <section className="section idea">
-        <div className="container idea-grid">
-          <div>
-            <Kicker>{h.idea.kicker}</Kicker>
-            <h2 className="h2 big-quote">« {h.idea.title} »</h2>
-          </div>
-          <div className="idea-body">
-            {h.idea.body.map((p) => <p key={p}>{p}</p>)}
-            <div className="punch">
-              {h.idea.punch.map((l, i) => <span key={l} className={i === 2 ? 'hl' : ''}>{l}</span>)}
+        <div className="marquee-wrap">
+          <p>{L.marqueeLabel}</p>
+          <div className="marquee" aria-hidden="true">
+            <div className="marquee-track">
+              {[...L.marquee, ...L.marquee].map((m, i) => <span key={i}>{m}</span>)}
             </div>
           </div>
         </div>
       </section>
 
-      <Testimonials t={h.testimonials} />
-
-      <section className="section band beliefs-band">
-        <div className="container">
-          <Kicker>{h.beliefs.kicker}</Kicker>
-          <h2 className="h2 narrow">{h.beliefs.title}</h2>
-          <ol className="beliefs">
-            {h.beliefs.items.map((b, i) => (
-              <li key={b}><span>{i + 1}</span>{b}</li>
-            ))}
-          </ol>
+      {/* About */}
+      <section className="sec" id="a-propos">
+        <div className="wrap about2">
+          <div>
+            <Eyebrow>{L.about.kicker}</Eyebrow>
+            <Title parts={L.about.title} />
+            <img className="about2-photo" src={img('serujan-stage.jpg')} alt={L.about.photoAlt} loading="lazy" />
+          </div>
+          <div className="about2-text">
+            <h3>{L.about.statement}</h3>
+            <p>{L.about.body}</p>
+            <a className="pill pill-light" href="#formateur" onClick={(e) => { e.preventDefault(); document.getElementById('formateur')?.scrollIntoView({ behavior: 'smooth' }) }}>
+              {L.about.link}<span className="pill-ico"><Arrow /></span>
+            </a>
+          </div>
+        </div>
+        <div className="wrap stats2">
+          {L.about.stats.map((s) => (
+            <div key={s.label}><strong>{s.value}</strong><span>{s.label}</span></div>
+          ))}
         </div>
       </section>
 
-      <section className="section">
-        <div className="container">
-          <Kicker>{h.audience.kicker}</Kicker>
-          <h2 className="h2 narrow">{h.audience.title}</h2>
-          <div className="cards-2">
-            {h.audience.items.map((a) => (
-              <article className="card" key={a.tag}>
-                <span className="tag">{a.tag}</span>
-                <h3 className="h3">{a.title}</h3>
-                <p>{a.body}</p>
+      {/* Expertise */}
+      <section className="sec sec-alt" id="expertise">
+        <div className="wrap">
+          <div className="sec-head">
+            <div><Eyebrow>{L.expertise.kicker}</Eyebrow><Title parts={L.expertise.title} /></div>
+            <p>{L.expertise.lead}</p>
+          </div>
+          <div className="exp-grid">
+            {L.expertise.items.map((it, i) => (
+              <article className="exp-card" key={it.title}>
+                <div className="exp-top"><span className="exp-ico"><Icon name={it.icon} /></span><span className="exp-n">0{i + 1}</span></div>
+                <h3>{it.title}</h3>
+                <p>{it.body}</p>
+              </article>
+            ))}
+            <article className="exp-card exp-callout">
+              <img src={img('serujan-pointing.jpg')} alt="" loading="lazy" />
+              <div>
+                <p className="exp-k">{L.expertise.callout.kicker}</p>
+                <h3>{L.expertise.callout.title}</h3>
+                <Pill href={href(LINKS.calculator)} variant="light">{L.expertise.callout.cta}</Pill>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      {/* Approach (dark) */}
+      <section className="sec sec-dark" id="methode">
+        <div className="wrap">
+          <div className="sec-head">
+            <div><Eyebrow light>{L.approach.kicker}</Eyebrow><Title parts={L.approach.title} /></div>
+            <p>{L.approach.lead}</p>
+          </div>
+          <div className="steps">
+            {L.approach.steps.map((s, i) => (
+              <article className="step" key={s.title}>
+                <span className="step-n">0{i + 1}</span>
+                <h3>{s.title}</h3>
+                <p>{s.body}</p>
+                <div className="step-take"><small>{L.approach.takeaway}</small><span>{s.take}</span></div>
+              </article>
+            ))}
+          </div>
+          <div className="center"><Pill href={href(LINKS.bookCall)} variant="green">{L.approach.cta}</Pill></div>
+        </div>
+      </section>
+
+      {/* Comparison */}
+      <section className="sec">
+        <div className="wrap">
+          <div className="sec-head center-head">
+            <div><Eyebrow>{L.compare.kicker}</Eyebrow><Title parts={L.compare.title} /></div>
+          </div>
+          <div className="compare">
+            <div className="cmp-col">
+              <h3>{L.compare.left}</h3>
+              <ul>{L.compare.rows.map((r) => <li key={r[0]}><Check ok={false} />{r[0]}</li>)}</ul>
+            </div>
+            <div className="cmp-col is-us">
+              <div className="cmp-head"><h3>{L.compare.right}</h3><span>{L.compare.badge}</span></div>
+              <ul>{L.compare.rows.map((r) => <li key={r[1]}><Check />{r[1]}</li>)}</ul>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Client voices: video testimonials */}
+      <Voices L={L.voices} />
+
+      {/* Services / programs */}
+      <section className="sec" id="programmes">
+        <div className="wrap">
+          <div className="sec-head center-head">
+            <div><Eyebrow>{L.services.kicker}</Eyebrow><Title parts={L.services.title} /></div>
+            <p>{L.services.lead}</p>
+          </div>
+          <div className="tiers">
+            {L.services.tiers.map((tier, i) => (
+              <article className={`tier ${tier.featured ? 'is-featured' : ''}`} key={tier.name}>
+                <div className="tier-top">
+                  <span className="tier-n">0{i + 1}</span>
+                  {tier.featured ? <span className="tier-pop">{L.services.popular}</span> : <span className="tier-tag">{tier.tag}</span>}
+                </div>
+                <h3>{tier.name}</h3>
+                <p>{tier.body}</p>
+                <ul>{tier.items.map((x) => <li key={x}><Check />{x}</li>)}</ul>
+                {tier.to
+                  ? <Pill to={tier.to} variant={tier.featured ? 'green' : 'dark'}>{tier.cta}</Pill>
+                  : <Pill href={href(LINKS[tier.link])} variant={tier.featured ? 'green' : 'dark'} {...(tier.link === 'skool' ? ext : {})}>{tier.cta}</Pill>}
               </article>
             ))}
           </div>
         </div>
       </section>
 
-      <section className="section band">
-        <div className="container">
-          <Kicker>{h.method.kicker}</Kicker>
-          <h2 className="h2">{h.method.title}</h2>
-          <div className="grid-4">
-            {h.method.items.map((m) => (
-              <div className="pillar" key={m.n}>
-                <span className="pillar-n">{m.n}</span>
-                <h3 className="h3">{m.title}</h3>
-                <p>{m.body}</p>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      <section className="section">
-        <div className="container">
-          <Kicker>{h.path.kicker}</Kicker>
-          <h2 className="h2">{h.path.title}</h2>
-          <ol className="path">
-            {h.path.items.map((p, i) => (
-              <li className={`path-step ${i === h.path.items.length - 1 ? 'is-main' : ''}`} key={p.title}>
-                <span className="path-label">{p.step}</span>
-                <h3 className="h3">{p.title}</h3>
-                <p>{p.body}</p>
-                {p.to
-                  ? <Link className="text-link" to={p.to}>{p.cta} <Arrow /></Link>
-                  : <a className="text-link" href={href(LINKS[p.link])} {...(p.link === 'skool' ? { target: '_blank', rel: 'noopener' } : {})}>{p.cta} <Arrow /></a>}
-              </li>
-            ))}
-          </ol>
-        </div>
-      </section>
-
-      <section className="section founder-home">
-        <div className="container founder">
-          <Portrait name={h.founder.name} className="portrait-lg" />
+      {/* Founder spotlight */}
+      <section className="sec sec-alt" id="formateur">
+        <div className="wrap founder2">
+          <figure className="founder2-photo">
+            <img src={img('serujan-seated.jpg')} alt={L.founder.photoAlt} loading="lazy" />
+            <figcaption><strong>Serujan Kaneshalingam</strong><span>{L.founder.role}</span></figcaption>
+          </figure>
           <div>
-            <Kicker>{h.founder.kicker}</Kicker>
-            <h2 className="h2">{h.founder.name}</h2>
-            <p className="role">{h.founder.role}</p>
-            {h.founder.body.map((p) => <p className="founder-p" key={p}>{p}</p>)}
-            <blockquote className="founder-quote">« {h.founder.quote} »<cite>— {h.founder.name}</cite></blockquote>
-            <Button to="/a-propos" variant="ghost">{h.founder.cta}</Button>
+            <Eyebrow>{L.founder.kicker}</Eyebrow>
+            <Title parts={L.founder.title} />
+            {L.founder.body.map((p) => <p className="founder2-p" key={p}>{p}</p>)}
+            <blockquote className="quote-card">
+              <span className="qm">“</span>
+              <p>{L.founder.quote}</p>
+              <cite>{L.founder.cite}</cite>
+            </blockquote>
+            <div className="founder2-strip" aria-label={L.founder.gallery}>
+              <img src={img('serujan-walking.jpg')} alt="" loading="lazy" />
+              <img src={img('serujan-pointing.jpg')} alt="" loading="lazy" />
+              <img src={img('serujan-stage.jpg')} alt="" loading="lazy" />
+            </div>
+            <Pill to="/a-propos" variant="light">{L.founder.cta}</Pill>
           </div>
         </div>
       </section>
 
-      <section className="section">
-        <div className="container">
-          <div className="community">
-            <div>
-              <Kicker>{h.community.kicker}</Kicker>
-              <h2 className="h2">{h.community.title}</h2>
-              <p className="lead-sm">{h.community.body}</p>
-              <Button href={LINKS.skool} target="_blank" rel="noopener">{h.community.cta}</Button>
-            </div>
-            <div className="community-card">
-              <img src={`${import.meta.env.BASE_URL}logo-mark.png`} alt="" className="community-mark" />
-              <span className="tag">{h.community.badge}</span>
-              <ul className="fit">
-                {h.community.points.map((p) => <li key={p}><Check />{p}</li>)}
-              </ul>
+      {/* CTA */}
+      <section className="sec">
+        <div className="wrap">
+          <div className="cta2">
+            <Eyebrow light>{L.cta.kicker}</Eyebrow>
+            <Title parts={L.cta.title} />
+            <p>{L.cta.body}</p>
+            <div className="row-btns center">
+              <Pill href={href(LINKS.bookCall)} variant="green">{L.cta.primary}</Pill>
+              <Pill href={LINKS.skool} variant="ghost" {...ext}>{L.cta.secondary}</Pill>
             </div>
           </div>
         </div>
       </section>
 
-      <section className="section">
-        <div className="container">
-          <div className="score">
-            <div>
-              <Kicker>{h.score.kicker}</Kicker>
-              <h2 className="h2">{h.score.title}</h2>
-              <p className="lead-sm">{h.score.body}</p>
-              <Button href={href(LINKS.calculator)}>{h.score.cta}</Button>
-            </div>
-            <ul className="score-points">
-              {h.score.points.map((p, i) => (
-                <li key={p}><span>0{i + 1}</span>{p}</li>
-              ))}
-            </ul>
-          </div>
-        </div>
-      </section>
-
-
-      <section className="section band">
-        <div className="container faq-grid">
+      {/* FAQ */}
+      <section className="sec" id="faq">
+        <div className="wrap faq2">
           <div>
-            <Kicker>{h.faq.kicker}</Kicker>
-            <h2 className="h2">{h.faq.title}</h2>
+            <Eyebrow>{L.faq.kicker}</Eyebrow>
+            <Title parts={L.faq.title} />
+            <div className="faq-side">
+              <h4>{L.faq.sideTitle}</h4>
+              <p>{L.faq.sideBody}</p>
+              <Pill href={href(LINKS.bookCall)}>{L.faq.sideCta}</Pill>
+            </div>
           </div>
-          <div className="faq">
-            {h.faq.items.map((f) => <FaqItem key={f.q} {...f} />)}
+          <div className="faq2-list">
+            {t.home.faq.items.map((f, i) => <FaqItem key={f.q} {...f} defaultOpen={i === 0} />)}
           </div>
         </div>
       </section>
-
-      <FinalCta title={h.final.title} body={h.final.body} cta={h.final.cta} />
     </>
   )
 }
 
-function FaqItem({ q, a }) {
-  const [open, setOpen] = useState(false)
+function Voices({ L }) {
+  const track = useRef(null)
+  const go = (dir) => {
+    const el = track.current
+    if (!el) return
+    const card = el.querySelector('.vc')
+    el.scrollBy({ left: dir * (card ? card.getBoundingClientRect().width + 20 : 300), behavior: 'smooth' })
+  }
+  const onKey = (e) => {
+    if (e.key === 'ArrowRight') { e.preventDefault(); go(1) }
+    if (e.key === 'ArrowLeft') { e.preventDefault(); go(-1) }
+  }
+  const pauseOthers = (e) => document.querySelectorAll('.vc video').forEach((v) => { if (v !== e.currentTarget) v.pause() })
   return (
-    <div className={`faq-item ${open ? 'is-open' : ''}`}>
+    <section className="sec sec-alt voices" id="temoignages">
+      <div className="wrap">
+        <div className="sec-head">
+          <div>
+            <Eyebrow>{L.kicker}</Eyebrow>
+            <Title parts={L.title} />
+            <p className="voices-lead">{L.lead}</p>
+          </div>
+          <div className="voices-side">
+            <div className="rating"><strong>{L.boxValue}</strong><span>{L.boxText}</span></div>
+            <div className="arrows">
+              <button onClick={() => go(-1)} aria-label={L.prev}><Arrow /></button>
+              <button onClick={() => go(1)} aria-label={L.next}><Arrow /></button>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div className="v-track" ref={track} tabIndex={0} onKeyDown={onKey} aria-label={L.kicker}>
+        {TESTIMONIAL_VIDEOS.filter(Boolean).map((url, i) => (
+          <article className="vc" key={url}>
+            <div className="vc-media">
+              <video src={`${url}#t=0.5`} controls playsInline preload="metadata" onPlay={pauseOthers} aria-label={`${L.label} ${i + 1}`} />
+            </div>
+            <div className="vc-cap">
+              <strong>{L.label} {String(i + 1).padStart(2, '0')}</strong>
+              <span>{L.sub}</span>
+            </div>
+          </article>
+        ))}
+      </div>
+    </section>
+  )
+}
+
+function FaqItem({ q, a, defaultOpen }) {
+  const [open, setOpen] = useState(!!defaultOpen)
+  return (
+    <div className={`faq2-item ${open ? 'is-open' : ''}`}>
       <button onClick={() => setOpen((o) => !o)} aria-expanded={open}>
         <span>{q}</span><span className="plus" aria-hidden="true" />
       </button>
@@ -206,12 +334,12 @@ function FaqItem({ q, a }) {
 
 export function FinalCta({ title, body, cta }) {
   return (
-    <section className="section">
-      <div className="container">
-        <div className="final">
+    <section className="sec">
+      <div className="wrap">
+        <div className="cta2">
           <h2 className="h2">{title}</h2>
-          <p className="lead-sm">{body}</p>
-          <Button href={href(LINKS.bookCall)}>{cta}</Button>
+          <p>{body}</p>
+          <div className="row-btns center"><Pill href={href(LINKS.bookCall)} variant="green">{cta}</Pill></div>
         </div>
       </div>
     </section>
