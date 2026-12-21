@@ -7,10 +7,12 @@ import Home from './pages/Home.jsx'
 import Program from './pages/Program.jsx'
 import Events from './pages/Events.jsx'
 import About from './pages/About.jsx'
+import useReveal from './components/useReveal.js'
 
 function ScrollTop() {
   const { pathname } = useLocation()
   useEffect(() => { window.scrollTo(0, 0) }, [pathname])
+  useReveal()
   return null
 }
 
