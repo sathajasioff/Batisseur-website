@@ -199,10 +199,10 @@ button { font-family: inherit; }
 .arrows button { width: 50px; height: 50px; border-radius: 50%; border: 1px solid var(--line); background: var(--card); color: var(--ink); cursor: pointer; display: grid; place-items: center; }
 .arrows button:hover { border-color: var(--green); color: var(--green); }
 .arrows button:first-child .arrow { transform: rotate(180deg); }
-.v-track { display: flex; gap: 20px; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; --pad: max(28px, calc((100vw - var(--max)) / 2 + 28px)); padding: 4px var(--pad) 8px; scroll-padding-inline: var(--pad); }
+.v-track { display: flex; gap: 20px; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; padding-bottom: 8px; }
 .v-track::-webkit-scrollbar { display: none; }
-.v-track:focus-visible { outline: 3px solid var(--green); outline-offset: -3px; }
-.vc { flex: none; width: clamp(240px, 23vw, 300px); scroll-snap-align: start; }
+.v-track:focus-visible { outline: 3px solid var(--green); outline-offset: 4px; border-radius: 12px; }
+.vc { flex: 0 0 calc((100% - 60px) / 4); scroll-snap-align: start; }
 .vc-media { aspect-ratio: 9 / 16; border-radius: var(--r); overflow: hidden; background: var(--ink-2); }
 .vc-media video { width: 100%; height: 100%; object-fit: cover; display: block; }
 .vc-cap { padding: 14px 4px 0; }
@@ -283,6 +283,41 @@ button { font-family: inherit; }
 .footer-h { font-size: 12.5px; letter-spacing: .12em; text-transform: uppercase; color: rgba(255,255,255,.45); margin-bottom: 6px; }
 .footer2-bottom { display: flex; justify-content: space-between; gap: 32px; padding-top: 24px; border-top: 1px solid rgba(255,255,255,.12); color: rgba(255,255,255,.45); font-size: 13px; }
 .disclaimer { max-width: 70ch; }
+
+/* Awards (recognition) */
+.awards { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 18px; }
+.award { margin: 0; background: var(--card); border-radius: var(--r); overflow: hidden; box-shadow: 0 1px 2px rgba(20,26,21,.05); }
+.award img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; object-position: center 45%; background: var(--dark); }
+.award figcaption { padding: 18px 20px 22px; display: grid; gap: 2px; }
+.award span { font-size: 11.5px; letter-spacing: .12em; text-transform: uppercase; color: var(--green-deep); font-weight: 600; }
+.award strong { font-family: var(--serif); font-weight: 400; font-size: 26px; line-height: 1.15; }
+.award em { font-style: normal; color: var(--muted); font-size: 14.5px; }
+.awards-note { margin-top: 18px; font-size: 13px; color: var(--muted); }
+
+/* Conférences page */
+.ev-hero { padding: 72px 0 96px; }
+.ev-hero-grid { display: grid; grid-template-columns: 1.05fr .95fr; gap: 56px; align-items: center; }
+.ev-hero-photos { position: relative; min-height: 520px; }
+.ev-ph-a { position: absolute; right: 0; top: 0; width: 88%; height: 78%; object-fit: cover; object-position: center 30%; border-radius: 28px; }
+.ev-ph-b { position: absolute; left: 0; bottom: 0; width: 46%; aspect-ratio: 4 / 5; object-fit: cover; border-radius: 22px; border: 6px solid var(--bg); box-shadow: var(--shadow); }
+.ev-stats { margin-top: 88px; }
+.cases { display: grid; gap: 22px; }
+.case { display: grid; grid-template-columns: 1fr 1fr; background: var(--card); border-radius: 28px; overflow: hidden; box-shadow: 0 1px 2px rgba(20,26,21,.05); }
+.case.is-flip .case-photo { order: 2; }
+.case-photo { position: relative; min-height: 420px; background: var(--dark); }
+.case-photo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center 30%; }
+.case-date { position: absolute; left: 18px; top: 18px; background: rgba(255,255,255,.95); border-radius: 999px; padding: 7px 14px; font-size: 13.5px; font-weight: 600; }
+.case-body { padding: 44px; }
+.case-tag { font-size: 12px; letter-spacing: .12em; text-transform: uppercase; color: var(--green-deep); font-weight: 600; margin-bottom: 12px; }
+.case-body h3 { font-family: var(--serif); font-size: clamp(30px, 3vw, 40px); line-height: 1.05; }
+.case-place { color: var(--muted); margin-top: 6px; font-size: 15px; }
+.case-text { margin-top: 18px; color: var(--ink-2); font-size: 16.5px; }
+.case-metrics { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin: 28px 0; padding: 22px 0; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+.case-metrics strong { display: block; font-family: var(--serif); font-weight: 400; font-size: 44px; line-height: 1; color: var(--green); }
+.case-metrics span { font-size: 14px; color: var(--muted); }
+.case-k { font-size: 12px; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); margin-bottom: 12px; }
+.case-body ul { display: grid; gap: 10px; }
+.case-body li { display: flex; gap: 10px; font-size: 15.5px; }
 
 /* ── Sub-pages (Programme, Conférences, À propos) ── */
 .section { padding: 96px 0; }
@@ -366,6 +401,11 @@ button { font-family: inherit; }
   .tiers .tier:last-child { grid-column: 1 / -1; }
 }
 @media (max-width: 960px) {
+  .vc { flex-basis: calc((100% - 40px) / 3); }
+  .cases .case, .cases .case.is-flip { grid-template-columns: 1fr; }
+  .case.is-flip .case-photo { order: 0; }
+  .ev-hero-grid { grid-template-columns: 1fr; }
+  .awards { grid-template-columns: 1fr 1fr; }
   .nav, .header-cta { display: none; }
   .menu-btn { display: flex; }
   .mobile-nav { display: grid; gap: 2px; max-height: 0; overflow: hidden; transition: max-height .35s ease, padding .35s; padding: 0 28px; }
@@ -402,11 +442,17 @@ button { font-family: inherit; }
   .marquee-wrap > p { max-width: none; }
   .marquee { width: 100%; }
   .exp-grid, .tiers, .steps, .cards-2, .past, .grid-3 { grid-template-columns: 1fr; }
+  .awards { grid-template-columns: 1fr 1fr; gap: 12px; }
+  .award figcaption { padding: 14px; }
+  .award strong { font-size: 20px; }
+  .case-body { padding: 28px 24px; }
+  .case-photo { min-height: 300px; }
+  .ev-hero-photos { min-height: 400px; }
   .tiers .tier:last-child { grid-column: auto; }
   .stats2 { grid-template-columns: 1fr; gap: 0; }
   .stats2 > div { padding: 22px 0; }
   .cmp-col, .tier, .card, .past-item { padding: 26px; }
-  .vc { width: 70vw; }
+  .vc { flex-basis: 78%; }
   .tm { width: 70vw; }
   .footer2-grid { grid-template-columns: 1fr 1fr; }
   .footer2-grid > div:first-child { grid-column: 1 / -1; }

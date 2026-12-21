@@ -1,10 +1,11 @@
 import { useLang } from '../lang.jsx'
 import { LINKS, href } from '../config.js'
 import { Button, Kicker, PageHero, Check } from '../components/ui.jsx'
-import Testimonials from '../components/Testimonials.jsx'
+import Voices from '../components/Voices.jsx'
+import { landing } from '../landing-content.js'
 
 export default function Program() {
-  const { t } = useLang()
+  const { t, lang } = useLang()
   const p = t.program
   return (
     <>
@@ -64,7 +65,7 @@ export default function Program() {
         </div>
       </section>
 
-      <Testimonials t={t.home.testimonials} />
+      <Voices L={landing[lang].voices} />
 
       <section className="section">
         <div className="container">

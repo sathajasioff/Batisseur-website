@@ -2,10 +2,11 @@ import { useLang } from '../lang.jsx'
 import { Portrait } from '../components/Founder.jsx'
 import { Kicker, PageHero } from '../components/ui.jsx'
 import { FinalCta } from './Home.jsx'
-import Testimonials from '../components/Testimonials.jsx'
+import Voices from '../components/Voices.jsx'
+import { landing } from '../landing-content.js'
 
 export default function About() {
-  const { t } = useLang()
+  const { t, lang } = useLang()
   const a = t.about
   return (
     <>
@@ -38,7 +39,7 @@ export default function About() {
         </div>
       </section>
 
-      <Testimonials t={t.home.testimonials} />
+      <Voices L={landing[lang].voices} />
 
       <FinalCta title={t.home.final.title} body={t.home.final.body} cta={t.home.final.cta} />
     </>

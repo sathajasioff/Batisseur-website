@@ -1,10 +1,11 @@
-import { useEffect, useRef, useState } from 'react'
+import { useEffect, useState } from 'react'
 import { Link, useLocation } from 'react-router-dom'
 import { useLang } from '../lang.jsx'
 import { landing } from '../landing-content.js'
-import { LINKS, TESTIMONIAL_VIDEOS, href } from '../config.js'
+import { LINKS, href } from '../config.js'
 import { Arrow, Check } from '../components/ui.jsx'
 import Icon from '../components/Icon.jsx'
+import Voices from '../components/Voices.jsx'
 
 const img = (name) => `${import.meta.env.BASE_URL}img/${name}`
 
@@ -184,6 +185,18 @@ export default function Home() {
       {/* Client voices: video testimonials */}
       <Voices L={L.voices} />
 
+      {/* Recognition strip */}
+      <section className="sec awards-home">
+        <div className="wrap">
+          <div className="sec-head">
+            <div><Eyebrow>{t.events.awards.kicker}</Eyebrow><Title parts={t.events.awards.title} /></div>
+            <p>{t.events.awards.lead}</p>
+          </div>
+          <Awards A={t.events.awards} />
+          <div className="center"><Pill to="/conferences" variant="light">{t.nav.events}</Pill></div>
+        </div>
+      </section>
+
       {/* Services / programs */}
       <section className="sec" id="programmes">
         <div className="wrap">
@@ -272,54 +285,6 @@ export default function Home() {
   )
 }
 
-function Voices({ L }) {
-  const track = useRef(null)
-  const go = (dir) => {
-    const el = track.current
-    if (!el) return
-    const card = el.querySelector('.vc')
-    el.scrollBy({ left: dir * (card ? card.getBoundingClientRect().width + 20 : 300), behavior: 'smooth' })
-  }
-  const onKey = (e) => {
-    if (e.key === 'ArrowRight') { e.preventDefault(); go(1) }
-    if (e.key === 'ArrowLeft') { e.preventDefault(); go(-1) }
-  }
-  const pauseOthers = (e) => document.querySelectorAll('.vc video').forEach((v) => { if (v !== e.currentTarget) v.pause() })
-  return (
-    <section className="sec sec-alt voices" id="temoignages">
-      <div className="wrap">
-        <div className="sec-head">
-          <div>
-            <Eyebrow>{L.kicker}</Eyebrow>
-            <Title parts={L.title} />
-            <p className="voices-lead">{L.lead}</p>
-          </div>
-          <div className="voices-side">
-            <div className="rating"><strong>{L.boxValue}</strong><span>{L.boxText}</span></div>
-            <div className="arrows">
-              <button onClick={() => go(-1)} aria-label={L.prev}><Arrow /></button>
-              <button onClick={() => go(1)} aria-label={L.next}><Arrow /></button>
-            </div>
-          </div>
-        </div>
-      </div>
-      <div className="v-track" ref={track} tabIndex={0} onKeyDown={onKey} aria-label={L.kicker}>
-        {TESTIMONIAL_VIDEOS.filter(Boolean).map((url, i) => (
-          <article className="vc" key={url}>
-            <div className="vc-media">
-              <video src={`${url}#t=0.5`} controls playsInline preload="metadata" onPlay={pauseOthers} aria-label={`${L.label} ${i + 1}`} />
-            </div>
-            <div className="vc-cap">
-              <strong>{L.label} {String(i + 1).padStart(2, '0')}</strong>
-              <span>{L.sub}</span>
-            </div>
-          </article>
-        ))}
-      </div>
-    </section>
-  )
-}
-
 function FaqItem({ q, a, defaultOpen }) {
   const [open, setOpen] = useState(!!defaultOpen)
   return (
@@ -329,6 +294,26 @@ function FaqItem({ q, a, defaultOpen }) {
       </button>
       <div className="faq-a"><p>{a}</p></div>
     </div>
+  )
+}
+
+export function Awards({ A }) {
+  return (
+    <>
+      <div className="awards">
+        {A.items.map((a) => (
+          <figure className="award" key={a.img}>
+            <img src={img(a.img)} alt={`${a.club} · ${a.title}`} loading="lazy" />
+            <figcaption>
+              <span>{a.club}</span>
+              <strong>{a.title}</strong>
+              <em>{a.sub}</em>
+            </figcaption>
+          </figure>
+        ))}
+      </div>
+      <p className="awards-note">{A.note}</p>
+    </>
   )
 }
 
