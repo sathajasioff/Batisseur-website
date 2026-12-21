@@ -1,8 +1,11 @@
-import { Link } from 'react-router-dom'
+'use client'
+import Link from 'next/link'
+import { useLang } from '../lang.jsx'
 
 export function Button({ to, href, children, variant = 'primary', ...rest }) {
   const cls = `btn btn-${variant}`
-  if (to) return <Link className={cls} to={to} {...rest}>{children}<Arrow /></Link>
+  const { lp } = useLang()
+  if (to) return <Link className={cls} href={lp(to)} {...rest}>{children}<Arrow /></Link>
   return <a className={cls} href={href || '#'} {...rest}>{children}<Arrow /></a>
 }
 
@@ -42,7 +45,7 @@ export function Check({ ok = true }) {
 export function Logo() {
   return (
     <span className="logo">
-      <img src={`${import.meta.env.BASE_URL}logo-mark.png`} alt="" width="15" height="40" />
+      <img src={`/logo-mark.png`} alt="" width="15" height="40" />
       <span>BÂTISSEUR</span>
     </span>
   )

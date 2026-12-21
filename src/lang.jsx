@@ -1,26 +1,21 @@
-import { createContext, useContext, useEffect, useState } from 'react'
+'use client'
+import { createContext, useContext } from 'react'
+import { usePathname } from 'next/navigation'
 import { content } from './content.js'
 
 const LangContext = createContext(null)
 
-function readSaved() {
-  try {
-    const v = localStorage.getItem('batisseur-lang')
-    return v === 'en' || v === 'fr' ? v : 'fr'
-  } catch {
-    return 'fr'
-  }
-}
-
-export function LangProvider({ children }) {
-  const [lang, setLang] = useState(readSaved)
-  useEffect(() => {
-    document.documentElement.lang = lang === 'fr' ? 'fr-CA' : 'en-CA'
-    try { localStorage.setItem('batisseur-lang', lang) } catch {}
-  }, [lang])
-  const toggle = () => setLang((l) => (l === 'fr' ? 'en' : 'fr'))
+// Language comes from the URL: French at /, English under /en.
+export function LangProvider({ lang, children }) {
+  const pathname = usePathname() || '/'
+  const base = lang === 'en' ? '/en' : ''
+  const lp = (p = '/') => (p === '/' ? base || '/' : base + p)
+  const home = lp('/')
+  const alternate = lang === 'en'
+    ? (pathname.replace(/^\/en(?=\/|$)/, '') || '/')
+    : (pathname === '/' ? '/en' : '/en' + pathname)
   return (
-    <LangContext.Provider value={{ lang, t: content[lang], toggle }}>
+    <LangContext.Provider value={{ lang, t: content[lang], lp, home, alternate }}>
       {children}
     </LangContext.Provider>
   )

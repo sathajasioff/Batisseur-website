@@ -1,5 +1,6 @@
-import { useEffect, useState } from 'react'
-import { Link, useLocation } from 'react-router-dom'
+'use client'
+import { useState } from 'react'
+import Link from 'next/link'
 import { useLang } from '../lang.jsx'
 import { landing } from '../landing-content.js'
 import { LINKS, href } from '../config.js'
@@ -7,7 +8,7 @@ import { Arrow, Check } from '../components/ui.jsx'
 import Icon from '../components/Icon.jsx'
 import Voices from '../components/Voices.jsx'
 
-const img = (name) => `${import.meta.env.BASE_URL}img/${name}`
+const img = (name) => `/img/${name}`
 
 export function Eyebrow({ children, light }) {
   return <p className={`eyebrow ${light ? 'is-light' : ''}`}><span />{children}</p>
@@ -18,8 +19,9 @@ export function Title({ parts, as: Tag = 'h2', className = 'h2' }) {
 }
 
 export function Pill({ to, href: url, children, variant = 'dark', ...rest }) {
+  const { lp } = useLang()
   const inner = <>{children}<span className="pill-ico"><Arrow /></span></>
-  if (to) return <Link className={`pill pill-${variant}`} to={to} {...rest}>{inner}</Link>
+  if (to) return <Link className={`pill pill-${variant}`} href={lp(to)} {...rest}>{inner}</Link>
   return <a className={`pill pill-${variant}`} href={url || '#'} {...rest}>{inner}</a>
 }
 
@@ -28,14 +30,6 @@ const ext = { target: '_blank', rel: 'noopener' }
 export default function Home() {
   const { t, lang } = useLang()
   const L = landing[lang]
-  const { state } = useLocation()
-
-  useEffect(() => {
-    if (state?.scrollTo) {
-      const el = document.getElementById(state.scrollTo)
-      if (el) setTimeout(() => el.scrollIntoView({ behavior: 'smooth' }), 60)
-    }
-  }, [state])
 
   return (
     <>
@@ -67,7 +61,7 @@ export default function Home() {
 
           <div className="hero2-visual">
             <div className="hero2-photo">
-              <img src={img('serujan-portrait.jpg')} alt={L.hero.photoAlt} />
+              <img src={img('serujan-portrait.jpg')} alt={L.hero.photoAlt} fetchPriority="high" />
             </div>
             <div className="float f-quote">« {L.hero.cards.quote} »</div>
             <div className="float f-score">

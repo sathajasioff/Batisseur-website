@@ -1,5 +1,6 @@
+'use client'
 import { useEffect } from 'react'
-import { useLocation } from 'react-router-dom'
+import { usePathname } from 'next/navigation'
 
 // Minimal scroll reveal: elements fade up once as they enter the viewport.
 // Cards in the same grid get a small stagger. Respects reduced motion.
@@ -13,7 +14,7 @@ const SELECTOR = [
 ].join(',')
 
 export default function useReveal() {
-  const { pathname } = useLocation()
+  const pathname = usePathname()
   useEffect(() => {
     const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches
     if (reduce || !('IntersectionObserver' in window)) return
@@ -42,7 +43,7 @@ export default function useReveal() {
 
     prep(document)
     const mo = new MutationObserver(() => prep(document))
-    mo.observe(document.getElementById('root'), { childList: true, subtree: true })
+    mo.observe(document.body, { childList: true, subtree: true })
     return () => { io.disconnect(); mo.disconnect() }
   }, [pathname])
 }

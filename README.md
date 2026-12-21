@@ -1,47 +1,50 @@
 # Bâtisseur website
 
-Brand site for Bâtisseur (real estate investment education, Montréal). React + Vite, clean white theme, French by default with an English toggle. Built by Ciftron.
+Brand site for Bâtisseur (real estate investment education, Montréal). Built with **Next.js (App Router)**, statically generated for SEO. French at `/`, English at `/en`. Built by Ciftron.
 
 ## Pages
-- `/` Home: hero, core idea, beliefs, audiences, what you learn, the 4-step Bâtisseur path, free Skool community (Niveau 1 Bâtisseur), Score Bâtisseur, testimonials, FAQ
-- Header links to the free Skool community and the member area (Skool classroom)
-- `/programme` Bâtisseur Blueprint
-- `/conferences` Conferences (next date + past events)
-- `/a-propos` About and founder
+| French | English |
+|---|---|
+| `/` | `/en` |
+| `/programme` | `/en/programme` |
+| `/conferences` | `/en/conferences` |
+| `/a-propos` | `/en/a-propos` |
+
+Plus `/sitemap.xml` and `/robots.txt`, generated at build.
 
 ## Run locally
 ```bash
 npm install
-npm run dev
+npm run dev      # http://localhost:3000
+npm run build    # production build (all pages prerendered)
 ```
 
 ## Deploy on Vercel
-1. Push this folder to a GitHub repo (e.g. `batisseur-website`).
-2. In Vercel: Add New → Project → import the repo. Framework preset: **Vite**. Build command `npm run build`, output `dist`.
-3. Add the domain in Project → Settings → Domains.
+1. Import the repo in Vercel. The framework is detected as **Next.js** (no settings to change).
+2. In Project → Settings → Environment Variables, add `NEXT_PUBLIC_SITE_URL` = the final domain, e.g. `https://www.premierimmeuble.com` (no trailing slash). It is used for canonical URLs, hreflang, Open Graph and the sitemap.
+3. Add the domain in Project → Settings → Domains, then redeploy.
+4. In Google Search Console, add the domain and submit `https://YOUR-DOMAIN/sitemap.xml`.
 
-`vercel.json` already rewrites all routes to `index.html`, so `/programme` etc. work on refresh.
+## SEO built in
+- Static HTML for every page (Next.js prerendering).
+- Per-page `<title>`, meta description, canonical URL, Open Graph and Twitter cards (`src/seo.js`).
+- `hreflang` links between French and English (`fr-CA`, `en-CA`, `x-default`).
+- JSON-LD structured data: EducationalOrganization, Person (Serujan), WebSite, FAQPage (home), Course (Blueprint), Event ×2 (conferences), BreadcrumbList, AboutPage.
+- `sitemap.xml` with language alternates, `robots.txt`.
+- Social share image: `public/og.jpg` (1200×630).
+- Self-hosted fonts (Fontsource), lazy-loaded images, high-priority hero image.
 
 ## Where to edit
-- **All text (FR + EN):** `src/content.js`
+- **Page titles and descriptions, structured data:** `src/seo.js`
+- **All text (FR + EN):** `src/content.js` and `src/landing-content.js`
 - **Links, testimonial videos, founder photo:** `src/config.js`
-- **Colours and fonts:** top of `src/styles.css` (`:root`); greens are taken from the logo
-- **Logo files:** `public/logo-mark.png` (header), `public/logo-full.png` (dark wordmark, footer), `public/logo-full-white.png` (white wordmark, for dark backgrounds), `public/favicon.png`
+- **Colours and fonts:** top of `src/styles.css`
+- **Pages:** `src/views/*.jsx`; routes in `src/app/(fr)` and `src/app/(en)/en`
 
-## Before launch (fill these in)
-In `src/config.js`:
-- `bookCall`: booking calendar link (every "Réserve un appel" button)
-- `calculator`: Le Score Bâtisseur page
-- `nextEventList`: "Avertis-moi" form for the next conference
-- `instagram`, `facebook`, `email`
-- `TESTIMONIAL_VIDEOS`: the 3 February 2026 video testimonials (embed URLs)
-- `FOUNDER_PHOTO`: put the photo in `/public` and set its path
-
-In `src/content.js`:
-- Serujan's bio (`about.founder.bio`, FR + EN)
-- Check the Blueprint phases and "what's included" against the real program
-
-In `src/styles.css`: exact brand colours and fonts once confirmed.
+## Before launch
+In `src/config.js`: `bookCall`, `calculator`, `nextEventList`, `instagram`, `facebook`, `email`.
+In `src/content.js`: Serujan's bio (`about.founder.bio`, FR + EN).
+In Vercel: `NEXT_PUBLIC_SITE_URL`.
 
 ## Copy rules
-Québec French, always « tu ». Never promise returns, financing approval, passive income or income figures; never say risk-free or no money down.
+Québec French, always « tu ». Never promise returns, financing approval, passive income or income figures; never say risk-free or no money down. Member results shown with the "not guaranteed or typical" note.

@@ -1,3 +1,4 @@
+'use client'
 import { useRef } from 'react'
 import { TESTIMONIAL_VIDEOS } from '../config.js'
 import { Arrow } from './ui.jsx'

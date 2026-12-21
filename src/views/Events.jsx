@@ -1,3 +1,4 @@
+'use client'
 import { useLang } from '../lang.jsx'
 import { landing } from '../landing-content.js'
 import { LINKS, href } from '../config.js'
@@ -5,7 +6,7 @@ import { Check } from '../components/ui.jsx'
 import Voices from '../components/Voices.jsx'
 import { Eyebrow, Title, Pill, Awards, FinalCta } from './Home.jsx'
 
-const img = (name) => `${import.meta.env.BASE_URL}img/${name}`
+const img = (name) => `/img/${name}`
 const ext = { target: '_blank', rel: 'noopener' }
 
 export default function Events() {

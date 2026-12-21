@@ -1,3 +1,4 @@
+'use client'
 import { useLang } from '../lang.jsx'
 import { Portrait } from '../components/Founder.jsx'
 import { Kicker, PageHero } from '../components/ui.jsx'

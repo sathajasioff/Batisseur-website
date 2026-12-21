@@ -1,3 +1,4 @@
+'use client'
 import { useLang } from '../lang.jsx'
 import { LINKS, href } from '../config.js'
 import { Button, Kicker, PageHero, Check } from '../components/ui.jsx'
