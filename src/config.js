@@ -15,7 +15,7 @@ export const LINKS = {
   // TODO: form to be notified of the next conference
   nextEventList: '',
   // TODO: Instagram and Facebook pages
-  instagram: '',
+  instagram: 'https://www.instagram.com/batisseur.immo/',
   facebook: '',
   // TODO: contact email shown in the footer
   email: '',

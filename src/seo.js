@@ -92,7 +92,7 @@ const organization = () => ({
   areaServed: { '@type': 'AdministrativeArea', name: 'Québec' },
   address: { '@type': 'PostalAddress', addressLocality: 'Montréal', addressRegion: 'QC', addressCountry: 'CA' },
   founder: { '@id': PERSON_ID },
-  sameAs: ['https://www.skool.com/niveau-1-batisseur-4011'],
+  sameAs: ['https://www.instagram.com/batisseur.immo/', 'https://www.skool.com/niveau-1-batisseur-4011', 'https://www.skool.com/niveau-1-batisseur-4011/classroom'],
 })
 
 const person = () => ({
