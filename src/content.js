@@ -344,6 +344,7 @@ export const content = {
       primary: 'Réserve un appel',
       secondary: 'Voir les conférences',
       heroAlt: 'Serujan Kaneshalingam, fondateur de Bâtisseur',
+      roomAlt: 'Salle pleine à une conférence Bâtisseur à Montréal',
       stats: [
         { value: '2026', label: 'année de fondation de Bâtisseur, à Montréal' },
         { value: '2', label: 'conférences à Montréal dès la première année' },
@@ -753,6 +754,7 @@ export const content = {
       primary: 'Book a call',
       secondary: 'See the conferences',
       heroAlt: 'Serujan Kaneshalingam, founder of Bâtisseur',
+      roomAlt: 'A full room at a Bâtisseur conference in Montréal',
       stats: [
         { value: '2026', label: 'the year Bâtisseur was founded, in Montréal' },
         { value: '2', label: 'conferences in Montréal in its first year' },

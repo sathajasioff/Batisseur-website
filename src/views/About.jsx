@@ -35,7 +35,7 @@ export default function About() {
               <figcaption><strong>Serujan Kaneshalingam</strong><span>{a.founder.role}</span></figcaption>
             </figure>
             <img className="ab-g-a" src={img('serujan-walking.jpg')} alt="" />
-            <img className="ab-g-b" src={img('award-premier-plex.jpg')} alt="" />
+            <img className="ab-g-b" src={img('conference-room.jpg')} alt={a.roomAlt} />
           </div>
           <div className="ab-stats">
             {a.stats.map((s) => <div key={s.label}><strong>{s.value}</strong><span>{s.label}</span></div>)}
