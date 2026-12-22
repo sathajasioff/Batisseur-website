@@ -15,33 +15,32 @@ export default function Events() {
   const e = t.events
   return (
     <>
-      <section className="ab-hero ev-hero2">
-        <div className="wrap">
-          <div className="ab-hero-head">
-            <span className="ab-badge"><span className="ab-badge-dot" />{e.badge}</span>
-            <h1 className="ab-h1">
-              <span className="ab-h1-kicker">{e.eyebrow}</span>
-              <span className="ab-h1-title">{e.title[0]}<em>{e.title[1]}</em></span>
+      <section className="ev-cine">
+        <div className="ev-cine-panel">
+          <video className="ev-cine-video" src="/video/conference-loop.mp4" poster="/video/conference-loop-poster.jpg" autoPlay muted loop playsInline preload="auto" aria-hidden="true" />
+          <div className="ev-cine-shade" />
+          <div className="ev-cine-content">
+            <span className="ev-cine-badge"><span className="ev-live-dot" />{e.badge}</span>
+            <h1 className="ev-cine-h1">
+              <span className="ev-cine-kicker">{e.eyebrow}</span>
+              <span className="ev-cine-title">{e.title[0]}<em>{e.title[1]}</em></span>
             </h1>
-            <p className="ab-lead">{e.lead}</p>
-            <div className="row-btns center">
-              <Pill href={LINKS.nextEventList || book}>{e.primary}</Pill>
-              <Pill href={book} variant="light">{e.secondary}</Pill>
-            </div>
-          </div>
-          <div className="ab-gallery">
-            <figure className="ab-g-main">
-              <video src="/video/conference-loop.mp4" poster="/video/conference-loop-poster.jpg" autoPlay muted loop playsInline preload="metadata" aria-label={e.heroAlt} />
-              <a className="ev-watch" href="#video">
+            <p className="ev-cine-lead">{e.lead}</p>
+            <div className="row-btns">
+              <Pill href={LINKS.nextEventList || book} variant="green">{e.primary}</Pill>
+              <a className="ev-cine-watch" href="#video">
                 <span className="ev-watch-btn"><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z" fill="currentColor" /></svg></span>
                 <span><strong>{e.watch}</strong><small>1 min 21 s</small></span>
               </a>
-              <figcaption className="ev-live"><span className="ev-live-dot" />{e.loopCaption}</figcaption>
-            </figure>
-            <img className="ab-g-a" src={img('award-premier-plex.jpg')} alt="" />
-            <img className="ab-g-b" src={img('conference-room.jpg')} alt={e.roomAlt} />
+            </div>
           </div>
-          <div className="ab-stats">
+          <div className="ev-cine-card">
+            <strong>{e.card.value}</strong>
+            <span>{e.card.label}</span>
+          </div>
+        </div>
+        <div className="wrap">
+          <div className="ab-stats ev-cine-stats">
             {e.stats.map((st) => <div key={st.label}><strong>{st.value}</strong><span>{st.label}</span></div>)}
           </div>
         </div>
