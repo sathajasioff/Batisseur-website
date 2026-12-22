@@ -338,8 +338,9 @@ export const content = {
     },
     about: {
       eyebrow: 'À propos de Bâtisseur',
-      title: ['Fondé à Montréal en 2026. ', 'Bâti sur une structure.'],
-      lead: 'Bâtisseur est une marque d’éducation en investissement immobilier créée par Serujan Kaneshalingam. On aide les premiers acheteurs et les propriétaires à acheter leur prochain plex avec un plan clair : financement, analyse et structure.',
+      badge: 'Fondé à Montréal · 2026',
+      title: ['Avant les immeubles, ', 'une structure.'],
+      lead: 'Bâtisseur est né à Montréal en 2026, créé par Serujan Kaneshalingam pour aider les premiers acheteurs et les propriétaires à acheter leur prochain plex avec un plan clair.',
       primary: 'Réserve un appel',
       secondary: 'Voir les conférences',
       heroAlt: 'Serujan Kaneshalingam, fondateur de Bâtisseur',
@@ -352,7 +353,7 @@ export const content = {
       story: {
         kicker: 'Pourquoi Bâtisseur existe',
         title: ['Trop de gens achètent sans plan. ', 'On veut changer ça.'],
-        statement: 'Avant les immeubles, il faut une structure.',
+        statement: 'Un plan d’abord. Les immeubles ensuite.',
         body: [
           'Serujan a lancé Bâtisseur en 2026 pour une raison simple : trop de gens achètent leur premier immeuble sans plan, et restent bloqués des années.',
           'Bâtisseur t’aide à comprendre ce que la banque regarde, à analyser un plex avec les bons chiffres et à planifier chaque achat pour qu’il prépare le suivant. Du concret, pas de la théorie.',
@@ -744,8 +745,9 @@ export const content = {
     },
     about: {
       eyebrow: 'About Bâtisseur',
-      title: ['Founded in Montréal in 2026. ', 'Built on structure.'],
-      lead: 'Bâtisseur is a real estate investing education brand created by Serujan Kaneshalingam. We help first-time buyers and owners buy their next plex with a clear plan: financing, analysis and structure.',
+      badge: 'Founded in Montréal · 2026',
+      title: ['Before properties, ', 'a structure.'],
+      lead: 'Bâtisseur was born in Montréal in 2026, created by Serujan Kaneshalingam to help first-time buyers and owners buy their next plex with a clear plan.',
       primary: 'Book a call',
       secondary: 'See the conferences',
       heroAlt: 'Serujan Kaneshalingam, founder of Bâtisseur',
@@ -758,7 +760,7 @@ export const content = {
       story: {
         kicker: 'Why Bâtisseur exists',
         title: ['Too many people buy without a plan. ', 'We want to change that.'],
-        statement: 'Before properties, you need a structure.',
+        statement: 'A plan first. Properties second.',
         body: [
           'Serujan launched Bâtisseur in 2026 for a simple reason: too many people buy their first property without a plan, and stay stuck for years.',
           'Bâtisseur helps you understand what the bank looks at, analyze a plex with the right numbers and plan each purchase so it sets up the next one. Practical, not theory.',

@@ -14,27 +14,30 @@ export default function About() {
   const L = landing[lang]
   return (
     <>
-      {/* Hero */}
-      <section className="ev-hero">
+      {/* Hero: centered editorial */}
+      <section className="ab-hero">
         <div className="wrap">
-          <div className="ev-hero-grid">
-            <div>
-              <h1 className="h1-wrap">
-                <span className="eyebrow"><span />{a.eyebrow}</span>
-                <span className="display">{a.title[0]}<em>{a.title[1]}</em></span>
-              </h1>
-              <p className="lead2">{a.lead}</p>
-              <div className="row-btns">
-                <Pill href={book}>{a.primary}</Pill>
-                <Pill to="/conferences" variant="light">{a.secondary}</Pill>
-              </div>
-            </div>
-            <div className="ev-hero-photos">
-              <img className="ev-ph-a" src={img('serujan-portrait.jpg')} alt={a.heroAlt} />
-              <img className="ev-ph-b" src={img('serujan-walking.jpg')} alt="" />
+          <div className="ab-hero-head">
+            <span className="ab-badge"><span className="ab-badge-dot" />{a.badge}</span>
+            <h1 className="ab-h1">
+              <span className="ab-h1-kicker">{a.eyebrow}</span>
+              <span className="ab-h1-title">{a.title[0]}<em>{a.title[1]}</em></span>
+            </h1>
+            <p className="ab-lead">{a.lead}</p>
+            <div className="row-btns center">
+              <Pill href={book}>{a.primary}</Pill>
+              <Pill to="/conferences" variant="light">{a.secondary}</Pill>
             </div>
           </div>
-          <div className="stats2 ev-stats">
+          <div className="ab-gallery">
+            <img className="ab-g-side" src={img('serujan-walking.jpg')} alt="" />
+            <figure className="ab-g-main">
+              <img src={img('serujan-stage.jpg')} alt={a.heroAlt} />
+              <figcaption><strong>Serujan Kaneshalingam</strong><span>{a.founder.role}</span></figcaption>
+            </figure>
+            <img className="ab-g-side is-b" src={img('award-premier-plex.jpg')} alt="" />
+          </div>
+          <div className="ab-stats">
             {a.stats.map((s) => <div key={s.label}><strong>{s.value}</strong><span>{s.label}</span></div>)}
           </div>
         </div>
