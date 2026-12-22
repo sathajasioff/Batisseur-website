@@ -50,7 +50,6 @@ export default function Events() {
         <div className="wrap">
           <div className="sec-head">
             <div><Eyebrow>{e.film.kicker}</Eyebrow><Title parts={e.film.title} /></div>
-            <p>{e.film.lead}</p>
           </div>
           <FilmPlayer src="/video/conference-batisseur.mp4" poster="/video/conference-batisseur-poster.jpg" label={e.film.label} play={e.film.play} />
         </div>
