@@ -376,6 +376,8 @@ export const content = {
       beliefs: {
         kicker: 'Ce qu’on croit',
         title: ['Quatre idées qui guident ', 'tout ce qu’on enseigne.'],
+        lead: 'Ce sont les principes qu’on répète à chaque conférence et dans chaque appel. Ils résument l’approche de Serujan : la structure d’abord, les immeubles ensuite.',
+        sign: 'Serujan Kaneshalingam, fondateur',
         items: [
           'Les banques financent des structures, pas des immeubles.',
           'Ton premier immeuble détermine tout ce qui suit.',
@@ -783,6 +785,8 @@ export const content = {
       beliefs: {
         kicker: 'What we believe',
         title: ['Four ideas that guide ', 'everything we teach.'],
+        lead: 'These are the principles we repeat at every conference and on every call. They sum up Serujan’s approach: structure first, properties second.',
+        sign: 'Serujan Kaneshalingam, founder',
         items: [
           'Banks finance structures, not buildings.',
           'Your first property shapes everything that follows.',

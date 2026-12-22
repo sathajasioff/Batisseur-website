@@ -30,12 +30,12 @@ export default function About() {
             </div>
           </div>
           <div className="ab-gallery">
-            <img className="ab-g-side" src={img('serujan-walking.jpg')} alt="" />
             <figure className="ab-g-main">
               <img src={img('serujan-stage.jpg')} alt={a.heroAlt} />
               <figcaption><strong>Serujan Kaneshalingam</strong><span>{a.founder.role}</span></figcaption>
             </figure>
-            <img className="ab-g-side is-b" src={img('award-premier-plex.jpg')} alt="" />
+            <img className="ab-g-a" src={img('serujan-walking.jpg')} alt="" />
+            <img className="ab-g-b" src={img('award-premier-plex.jpg')} alt="" />
           </div>
           <div className="ab-stats">
             {a.stats.map((s) => <div key={s.label}><strong>{s.value}</strong><span>{s.label}</span></div>)}
@@ -84,15 +84,18 @@ export default function About() {
 
       {/* Beliefs */}
       <section className="sec">
-        <div className="wrap">
-          <div className="sec-head center-head">
-            <div><Eyebrow>{a.beliefs.kicker}</Eyebrow><Title parts={a.beliefs.title} /></div>
+        <div className="wrap ab-beliefs">
+          <div className="ab-beliefs-head">
+            <Eyebrow>{a.beliefs.kicker}</Eyebrow>
+            <Title parts={a.beliefs.title} />
+            <p>{a.beliefs.lead}</p>
+            <span className="ab-sign">{a.beliefs.sign}</span>
           </div>
-          <div className="beliefs">
+          <ol className="ab-belief-list">
             {a.beliefs.items.map((b, i) => (
-              <article className="belief" key={b}><span>0{i + 1}</span><p>{b}</p></article>
+              <li className="belief" key={b}><span className="ab-bn">0{i + 1}</span><p>{b}</p></li>
             ))}
-          </div>
+          </ol>
         </div>
       </section>
 
