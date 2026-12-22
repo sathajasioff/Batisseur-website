@@ -1,8 +1,11 @@
 // SEO settings: page titles, descriptions, canonical URLs, hreflang and JSON-LD.
-// TODO: set NEXT_PUBLIC_SITE_URL in Vercel to the final domain.
+// TODO: set NEXT_PUBLIC_SITE_URL on the host (Railway) to the final domain.
 import { content } from './content.js'
 
-export const SITE_URL = (process.env.NEXT_PUBLIC_SITE_URL || 'https://www.premierimmeuble.com').replace(/\/$/, '')
+// Accepts "https://example.com", "example.com" or "example.com/" (adds https://, drops the trailing slash).
+// Falls back to the Railway domain, then to a placeholder.
+const rawSite = (process.env.NEXT_PUBLIC_SITE_URL || process.env.RAILWAY_PUBLIC_DOMAIN || 'www.premierimmeuble.com').trim()
+export const SITE_URL = (/^https?:\/\//i.test(rawSite) ? rawSite : `https://${rawSite}`).replace(/\/+$/, '')
 const OG = '/og.jpg'
 
 export const ROUTES = ['/', '/programme', '/conferences', '/a-propos']
