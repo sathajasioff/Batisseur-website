@@ -62,5 +62,5 @@ The app runs as a normal Next.js server (`npm run build`, then `npm start`).
 4. Custom domain: **Settings → Networking → Custom Domain**, then add the CNAME record Railway shows at your DNS provider.
    Update `NEXT_PUBLIC_SITE_URL` to the custom domain and redeploy.
 
-Every push to `main` redeploys automatically.
+Every push to `main` redeploys automatically (auto deploy connected on Railway, Dec 2026).
 
