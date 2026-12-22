@@ -29,7 +29,7 @@ export function Pill({ to, href: url, children, variant = 'dark', ...rest }) {
 const ext = { target: '_blank', rel: 'noopener' }
 
 export default function Home() {
-  const { book } = useLang()
+  const { book, lp } = useLang()
   const { t, lang } = useLang()
   const L = landing[lang]
 
@@ -39,9 +39,9 @@ export default function Home() {
       <section className="hero3">
         <div className="hero3-panel">
           <div className="hero2-copy">
-            <a className="badge" href={LINKS.skool} {...ext}>
+            <Link className="badge" href={lp('/conferences')}>
               <b>{L.hero.badge}</b>{L.hero.badgeText}
-            </a>
+            </Link>
             <h1 className="h1-wrap">
               <span className="eyebrow"><span />{L.hero.h1}</span>
               <span className="display">{L.hero.title[0]}<em>{L.hero.title[1]}</em></span>
@@ -49,7 +49,7 @@ export default function Home() {
             <p className="lead2">{L.hero.lead}</p>
             <div className="row-btns">
               <Pill href={book}>{L.hero.primary}</Pill>
-              <Pill href={LINKS.skool} variant="light" {...ext}>{L.hero.secondary}</Pill>
+              <Pill to="/conferences" variant="light">{L.hero.secondary}</Pill>
             </div>
             <ul className="checks">
               {L.hero.checks.map((c) => <li key={c}><Check />{c}</li>)}
@@ -137,7 +137,7 @@ export default function Home() {
               <div>
                 <p className="exp-k">{L.expertise.callout.kicker}</p>
                 <h3>{L.expertise.callout.title}</h3>
-                <Pill href={href(LINKS.calculator)} variant="light">{L.expertise.callout.cta}</Pill>
+                <Pill href={LINKS.calculator || book} variant="light">{L.expertise.callout.cta}</Pill>
               </div>
             </article>
           </div>
@@ -218,7 +218,7 @@ export default function Home() {
                 <ul>{tier.items.map((x) => <li key={x}><Check />{x}</li>)}</ul>
                 {tier.to
                   ? <Pill to={tier.to} variant={tier.featured ? 'green' : 'dark'}>{tier.cta}</Pill>
-                  : <Pill href={href(LINKS[tier.link])} variant={tier.featured ? 'green' : 'dark'} {...(tier.link === 'skool' ? ext : {})}>{tier.cta}</Pill>}
+                  : <Pill href={book} variant={tier.featured ? 'green' : 'dark'}>{tier.cta}</Pill>}
               </article>
             ))}
           </div>
@@ -260,7 +260,7 @@ export default function Home() {
             <p>{L.cta.body}</p>
             <div className="row-btns center">
               <Pill href={book} variant="green">{L.cta.primary}</Pill>
-              <Pill href={LINKS.skool} variant="ghost" {...ext}>{L.cta.secondary}</Pill>
+              <Pill to="/conferences" variant="ghost">{L.cta.secondary}</Pill>
             </div>
           </div>
         </div>
@@ -304,7 +304,7 @@ export default function Home() {
               fallback={
                 <div className="contact2-pending">
                   <p>{L.contact.pending}</p>
-                  <Pill href={LINKS.skool} {...ext}>{L.contact.pendingCta}</Pill>
+                  <Pill href={LINKS.instagram} {...ext}>{L.contact.pendingCta}</Pill>
                 </div>
               }
             />

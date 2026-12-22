@@ -5,9 +5,7 @@
 // ─────────────────────────────────────────────────────────────
 
 export const LINKS = {
-  // Free Skool community and its classroom (member area)
-  skool: 'https://www.skool.com/niveau-1-batisseur-4011',
-  members: 'https://www.skool.com/niveau-1-batisseur-4011/classroom',
+  // Private community: no public link. Visitors request access through the lead form.
   // TODO: booking page for a call with the team (GHL calendar)
   bookCall: '',
   // TODO: Le Score Bâtisseur calculator page

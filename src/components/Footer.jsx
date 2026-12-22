@@ -32,9 +32,7 @@ export default function Footer() {
           </div>
           <div>
             <p className="footer-h">{t.footer.follow}</p>
-            <a href={LINKS.skool} target="_blank" rel="noopener">Skool · Niveau 1 Bâtisseur</a>
             {LINKS.instagram && <a href={LINKS.instagram} target="_blank" rel="noopener">Instagram · @batisseur.immo</a>}
-            <a href={LINKS.members} target="_blank" rel="noopener">{t.nav.members}</a>
             {LINKS.facebook && <a href={LINKS.facebook} target="_blank" rel="noopener">Facebook</a>}
             {LINKS.email && <a href={`mailto:${LINKS.email}`}>{LINKS.email}</a>}
           </div>

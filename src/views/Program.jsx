@@ -13,7 +13,7 @@ export default function Program() {
     <>
       <PageHero eyebrow={p.eyebrow} title={p.title} lead={p.lead}>
         <Button href={book}>{p.cta}</Button>
-        <Button href={href(LINKS.calculator)} variant="ghost">{p.ctaSecondary}</Button>
+        <Button href={LINKS.calculator || book} variant="ghost">{p.ctaSecondary}</Button>
       </PageHero>
 
       <section className="section">

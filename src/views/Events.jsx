@@ -11,7 +11,7 @@ const img = (name) => `/img/${name}`
 const ext = { target: '_blank', rel: 'noopener' }
 
 export default function Events() {
-  const { t, lang } = useLang()
+  const { t, lang, book } = useLang()
   const e = t.events
   return (
     <>
@@ -25,8 +25,8 @@ export default function Events() {
               </h1>
               <p className="lead2">{e.lead}</p>
               <div className="row-btns">
-                <Pill href={href(LINKS.nextEventList)}>{e.primary}</Pill>
-                <Pill href={LINKS.skool} variant="light" {...ext}>{e.secondary}</Pill>
+                <Pill href={LINKS.nextEventList || book}>{e.primary}</Pill>
+                <Pill href={book} variant="light">{e.secondary}</Pill>
               </div>
             </div>
             <div className="ev-hero-photos">
@@ -99,7 +99,7 @@ export default function Events() {
               <p className="kicker"><span className="kicker-dot" />{e.next.kicker}</p>
               <h2 className="h2">{e.next.title}</h2>
               <p className="lead-sm">{e.next.body}</p>
-              <Pill href={href(LINKS.nextEventList)} variant="green">{e.next.cta}</Pill>
+              <Pill href={LINKS.nextEventList || book} variant="green">{e.next.cta}</Pill>
             </div>
             <div>
               <p className="kicker"><span className="kicker-dot" />{e.leave.kicker}</p>

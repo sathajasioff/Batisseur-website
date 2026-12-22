@@ -41,7 +41,6 @@ export default function Header() {
         <Link href={home} aria-label="Bâtisseur"><Logo /></Link>
         <nav className="nav" aria-label={lang === 'fr' ? 'Navigation principale' : 'Main navigation'}>{render('nav-link')}</nav>
         <div className="header-actions">
-          <a className="members-link" href={LINKS.members} target="_blank" rel="noopener">{t.nav.members}</a>
           <Link className="lang-btn" href={alternate} hrefLang={lang === 'fr' ? 'en-CA' : 'fr-CA'} aria-label={t.nav.langLabel}>{t.nav.lang}</Link>
           <a className="pill pill-dark pill-sm header-cta" href={book}>{t.nav.cta}<span className="pill-ico"><Arrow /></span></a>
           <button className="menu-btn" onClick={() => setOpen((o) => !o)} aria-expanded={open} aria-label={t.nav.menu}>
@@ -52,7 +51,6 @@ export default function Header() {
       <div className="mobile-nav">
         {render('mobile-link')}
         <Link href={lp('/programme')} className="mobile-link">{t.nav.program}</Link>
-        <a href={LINKS.members} target="_blank" rel="noopener" className="mobile-link">{t.nav.members}</a>
         <a className="pill pill-dark" href={book}>{t.nav.cta}<span className="pill-ico"><Arrow /></span></a>
       </div>
     </header>

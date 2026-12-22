@@ -13,15 +13,15 @@ export const landing = {
     ],
     hero: {
       h1: 'Formation pour acheter ton premier plex à Montréal',
-      badge: 'Gratuit',
-      badgeText: 'La communauté Niveau 1 Bâtisseur est ouverte sur Skool',
+      badge: 'Conférences',
+      badgeText: '175 participants le 4 octobre 2026 à Montréal',
       title: ['Ton premier immeuble peut te propulser… ', 'ou te bloquer pendant 5 ans.'],
       lead: 'Bâtisseur t’aide à acheter ton premier immeuble à revenus, duplex ou triplex, ou ton prochain plex, avec un plan clair : mise de fonds, financement, analyse et structure. Fondé à Montréal par Serujan Kaneshalingam.',
       primary: 'Réserve un appel',
-      secondary: 'Rejoins la communauté',
-      checks: ['Communauté gratuite', 'Sans carte de crédit'],
+      secondary: 'Voir les conférences',
+      checks: ['Conférences en personne à Montréal', 'Communauté privée'],
       proofValue: '250+ membres',
-      proofText: 'dans la communauté Niveau 1 Bâtisseur',
+      proofText: 'dans la communauté privée Bâtisseur',
       photoAlt: 'Serujan Kaneshalingam, fondateur de Bâtisseur',
       cards: {
         score: { title: 'Le Score Bâtisseur', tag: 'Gratuit', rows: ['Cashflow', 'Capital nécessaire', 'Nombre de plex'] },
@@ -43,7 +43,7 @@ export const landing = {
       stats: [
         { value: '175', label: 'participants à la conférence Bâtisseur du 4 octobre 2026' },
         { value: '300', label: 'places à la conférence Niveau 1 Bâtisseur du 28 février 2026' },
-        { value: '250+', label: 'membres dans la communauté gratuite sur Skool' },
+        { value: '250+', label: 'membres dans la communauté privée Bâtisseur' },
         { value: '7', label: 'témoignages vidéo de participants' },
       ],
     },
@@ -102,16 +102,16 @@ export const landing = {
     services: {
       kicker: 'Façons d’avancer avec nous',
       title: ['Un parcours bâti ', 'à ton rythme.'],
-      lead: 'Commence gratuitement avec la communauté et les conférences. Passe au Blueprint quand tu es prêt à suivre un plan complet.',
+      lead: 'Commence par une conférence en personne. Rejoins la communauté privée pour avancer avec d’autres Bâtisseurs. Passe au Blueprint quand tu es prêt à suivre un plan complet.',
       popular: 'Programme complet',
       tiers: [
         {
-          name: 'Communauté Niveau 1 Bâtisseur',
-          tag: 'Gratuit · Skool',
-          body: 'Une communauté privée et gratuite sur Skool pour apprendre quoi acheter, quoi éviter et comment structurer ton premier immeuble.',
-          items: ['Gratuit, sans carte de crédit', 'Plus de 250 membres', 'Créée par Serujan Kaneshalingam', 'À ton rythme, en ligne'],
-          cta: 'Rejoins la communauté',
-          link: 'skool',
+          name: 'Communauté privée Bâtisseur',
+          tag: 'Privée · En ligne',
+          body: 'Un espace réservé aux membres pour apprendre quoi acheter, quoi éviter et comment structurer ton premier immeuble, entouré d’autres Bâtisseurs.',
+          items: ['Accès réservé aux membres', 'Plus de 250 membres', 'Créée par Serujan Kaneshalingam', 'L’équipe te guide pour y accéder'],
+          cta: 'Demande ton accès',
+          contact: true,
         },
         {
           name: 'Bâtisseur Blueprint',
@@ -138,7 +138,7 @@ export const landing = {
       role: 'Fondateur de Bâtisseur',
       body: [
         'Serujan a fondé Bâtisseur pour aider les gens à acheter leur premier immeuble avec un plan, plutôt qu’au hasard d’un deal.',
-        'Il a créé la communauté Niveau 1 Bâtisseur et anime les conférences Bâtisseur à Montréal, avec une approche directe : la structure d’abord, les immeubles ensuite.',
+        'Il a créé la communauté privée Bâtisseur et anime les conférences Bâtisseur à Montréal, avec une approche directe : la structure d’abord, les immeubles ensuite.',
       ],
       quote: 'Ton premier immeuble détermine tout. Commence par la structure, pas par les deals.',
       cite: 'Serujan Kaneshalingam, fondateur',
@@ -151,7 +151,7 @@ export const landing = {
       title: ['Prêt à bâtir ', 'ton plan?'],
       body: 'Réserve un appel avec l’équipe Bâtisseur. On regarde où tu en es et si le Blueprint est fait pour toi. Sans engagement.',
       primary: 'Réserve un appel',
-      secondary: 'Rejoins la communauté gratuite',
+      secondary: 'Voir les conférences',
     },
     faq: {
       kicker: 'FAQ',
@@ -163,11 +163,11 @@ export const landing = {
     contact: {
       kicker: 'Contact',
       title: ['Parle avec ', 'l’équipe Bâtisseur.'],
-      body: 'Dis-nous où tu en es dans ton projet. On te revient avec la prochaine étape qui a du sens pour toi : la communauté, une conférence ou un appel pour le Blueprint.',
+      body: 'Dis-nous où tu en es dans ton projet. On te revient avec la prochaine étape qui a du sens pour toi : une conférence, la communauté privée ou le Blueprint.',
       points: ['Réponse de l’équipe Bâtisseur', 'Sans engagement', 'Tes infos restent confidentielles'],
       place: 'Montréal, Québec',
-      pending: 'Le formulaire arrive bientôt. En attendant, rejoins la communauté gratuite.',
-      pendingCta: 'Rejoins la communauté',
+      pending: 'Le formulaire ne s’affiche pas? Écris-nous sur Instagram, l’équipe te répond.',
+      pendingCta: 'Écris-nous sur Instagram',
     },
     closing: {
       kicker: 'Bâtis ce qui vient ensuite',
@@ -186,15 +186,15 @@ export const landing = {
     ],
     hero: {
       h1: 'Education to buy your first plex in Montréal',
-      badge: 'Free',
-      badgeText: 'The Niveau 1 Bâtisseur community is open on Skool',
+      badge: 'Conferences',
+      badgeText: '175 attendees on October 4, 2026 in Montréal',
       title: ['Your first property can launch you… ', 'or hold you back for 5 years.'],
       lead: 'Bâtisseur helps you buy your first income property, a duplex or triplex, or your next plex, with a clear plan: down payment, financing, analysis and structure. Founded in Montréal by Serujan Kaneshalingam.',
       primary: 'Book a call',
-      secondary: 'Join the community',
-      checks: ['Free community', 'No credit card'],
+      secondary: 'See the conferences',
+      checks: ['In-person conferences in Montréal', 'Private community'],
       proofValue: '250+ members',
-      proofText: 'in the Niveau 1 Bâtisseur community',
+      proofText: 'in the Bâtisseur private community',
       photoAlt: 'Serujan Kaneshalingam, founder of Bâtisseur',
       cards: {
         score: { title: 'Le Score Bâtisseur', tag: 'Free', rows: ['Cash flow', 'Capital needed', 'Number of plexes'] },
@@ -216,7 +216,7 @@ export const landing = {
       stats: [
         { value: '175', label: 'attendees at the October 4, 2026 Bâtisseur conference' },
         { value: '300', label: 'seats at the Niveau 1 Bâtisseur conference, February 28, 2026' },
-        { value: '250+', label: 'members in the free Skool community' },
+        { value: '250+', label: 'members in the Bâtisseur private community' },
         { value: '7', label: 'video testimonials from attendees' },
       ],
     },
@@ -275,16 +275,16 @@ export const landing = {
     services: {
       kicker: 'Ways to move forward with us',
       title: ['A path built ', 'at your pace.'],
-      lead: 'Start for free with the community and the conferences. Move to the Blueprint when you’re ready to follow a complete plan.',
+      lead: 'Start with an in-person conference. Join the private community to move forward with other Bâtisseurs. Move to the Blueprint when you’re ready to follow a complete plan.',
       popular: 'Complete program',
       tiers: [
         {
-          name: 'Niveau 1 Bâtisseur community',
-          tag: 'Free · Skool',
-          body: 'A private, free community on Skool to learn what to buy, what to avoid and how to structure your first property.',
-          items: ['Free, no credit card', 'More than 250 members', 'Created by Serujan Kaneshalingam', 'Online, at your own pace'],
-          cta: 'Join the community',
-          link: 'skool',
+          name: 'Bâtisseur private community',
+          tag: 'Private · Online',
+          body: 'A members-only space to learn what to buy, what to avoid and how to structure your first property, alongside other Bâtisseurs.',
+          items: ['Members-only access', 'More than 250 members', 'Created by Serujan Kaneshalingam', 'Our team guides you to join'],
+          cta: 'Request access',
+          contact: true,
         },
         {
           name: 'Bâtisseur Blueprint',
@@ -311,7 +311,7 @@ export const landing = {
       role: 'Founder of Bâtisseur',
       body: [
         'Serujan founded Bâtisseur to help people buy their first property with a plan, rather than chasing a deal.',
-        'He created the Niveau 1 Bâtisseur community and leads the Bâtisseur conferences in Montréal, with a direct approach: structure first, properties second.',
+        'He created the Bâtisseur private community and leads the Bâtisseur conferences in Montréal, with a direct approach: structure first, properties second.',
       ],
       quote: 'Your first property shapes everything. Start with the structure, not the deals.',
       cite: 'Serujan Kaneshalingam, founder',
@@ -324,7 +324,7 @@ export const landing = {
       title: ['Ready to build ', 'your plan?'],
       body: 'Book a call with the Bâtisseur team. We’ll look at where you are and whether the Blueprint is right for you. No commitment.',
       primary: 'Book a call',
-      secondary: 'Join the free community',
+      secondary: 'See the conferences',
     },
     faq: {
       kicker: 'FAQ',
@@ -336,11 +336,11 @@ export const landing = {
     contact: {
       kicker: 'Contact',
       title: ['Talk with ', 'the Bâtisseur team.'],
-      body: 'Tell us where you are in your project. We’ll get back to you with the next step that makes sense: the community, a conference or a call about the Blueprint.',
+      body: 'Tell us where you are in your project. We’ll get back to you with the next step that makes sense: a conference, the private community or the Blueprint.',
       points: ['A reply from the Bâtisseur team', 'No commitment', 'Your information stays confidential'],
       place: 'Montréal, Québec',
-      pending: 'The form is coming soon. In the meantime, join the free community.',
-      pendingCta: 'Join the community',
+      pending: 'Form not showing? Message us on Instagram and our team will reply.',
+      pendingCta: 'Message us on Instagram',
     },
     closing: {
       kicker: 'Build what comes next',

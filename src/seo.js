@@ -11,7 +11,7 @@ const PAGES = {
   fr: {
     '/': {
       title: 'Acheter ton premier plex : formation immobilière | Bâtisseur',
-      description: 'Apprends à acheter ton premier plex (duplex, triplex) à Montréal : mise de fonds, financement, analyse et structure. Communauté gratuite et conférences.',
+      description: 'Apprends à acheter ton premier plex (duplex, triplex) à Montréal : mise de fonds, financement, analyse et structure. Conférences à Montréal et communauté privée.',
     },
     '/programme': {
       title: 'Programme pour acheter un plex au Québec | Bâtisseur Blueprint',
@@ -29,7 +29,7 @@ const PAGES = {
   en: {
     '/': {
       title: 'Buy Your First Plex in Montréal | Bâtisseur',
-      description: 'Learn how to buy your first plex (duplex, triplex) in Montréal: down payment, financing, analysis and structure. Free community and conferences.',
+      description: 'Learn how to buy your first plex (duplex, triplex) in Montréal: down payment, financing, analysis and structure. Conferences in Montréal and a private community.',
     },
     '/programme': {
       title: 'Program to Buy a Plex in Québec | Bâtisseur Blueprint',
@@ -92,7 +92,7 @@ const organization = () => ({
   areaServed: { '@type': 'AdministrativeArea', name: 'Québec' },
   address: { '@type': 'PostalAddress', addressLocality: 'Montréal', addressRegion: 'QC', addressCountry: 'CA' },
   founder: { '@id': PERSON_ID },
-  sameAs: ['https://www.instagram.com/batisseur.immo/', 'https://www.skool.com/niveau-1-batisseur-4011', 'https://www.skool.com/niveau-1-batisseur-4011/classroom'],
+  sameAs: ['https://www.instagram.com/batisseur.immo/'],
 })
 
 const person = () => ({

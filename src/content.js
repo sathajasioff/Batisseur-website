@@ -7,7 +7,7 @@ export const content = {
     nav: {
       home: 'Accueil',
       program: 'Programme',
-      community: 'Communauté',
+      community: 'Communauté privée',
       events: 'Conférences',
       about: 'À propos',
       members: 'Espace membre',
@@ -34,7 +34,7 @@ export const content = {
       stats: [
         { value: '175', label: 'participants à la conférence du 4 octobre 2026' },
         { value: '2', label: 'conférences gratuites à Montréal en 2026' },
-        { value: '250+', label: 'membres dans la communauté gratuite Niveau 1 Bâtisseur' },
+        { value: '250+', label: 'membres dans la communauté privée Bâtisseur' },
       ],
       idea: {
         kicker: "L'idée centrale",
@@ -84,10 +84,10 @@ export const content = {
           },
           {
             step: 'Étape 2',
-            title: 'La communauté Niveau 1 Bâtisseur',
-            body: 'Une communauté privée et gratuite sur Skool pour apprendre quoi acheter, quoi éviter et comment structurer ton premier immeuble.',
-            cta: 'Rejoins la communauté',
-            link: 'skool',
+            title: 'La communauté privée Bâtisseur',
+            body: 'Un espace réservé aux membres pour apprendre quoi acheter, quoi éviter et comment structurer ton premier immeuble.',
+            cta: 'Demande ton accès',
+            link: 'bookCall',
           },
           {
             step: 'Étape 3',
@@ -106,12 +106,12 @@ export const content = {
         ],
       },
       community: {
-        kicker: 'Communauté gratuite',
-        title: 'Niveau 1 Bâtisseur',
-        body: 'Apprends quoi acheter, quoi éviter et comment structurer ton premier immeuble. Une communauté privée et gratuite sur Skool, créée par Serujan Kaneshalingam.',
-        points: ['Gratuit, sans carte de crédit', 'Plus de 250 membres', 'Apprends à ton rythme'],
-        cta: 'Rejoins la communauté gratuite',
-        badge: 'Sur Skool',
+        kicker: 'Communauté privée',
+        title: 'La communauté Bâtisseur',
+        body: 'Apprends quoi acheter, quoi éviter et comment structurer ton premier immeuble. Un espace réservé aux membres, créé par Serujan Kaneshalingam.',
+        points: ['Accès réservé aux membres', 'Plus de 250 membres', 'L’équipe te guide pour y accéder'],
+        cta: 'Demande ton accès',
+        badge: 'Privée',
       },
       beliefs: {
         kicker: 'Ce qu’on croit',
@@ -143,7 +143,7 @@ export const content = {
         items: [
           { value: '175', label: 'participants à la conférence du 4 octobre 2026' },
           { value: '300', label: 'places à la conférence Niveau 1 Bâtisseur du 28 février 2026' },
-          { value: '250+', label: 'membres dans la communauté gratuite sur Skool' },
+          { value: '250+', label: 'membres dans la communauté privée Bâtisseur' },
           { value: '7', label: 'témoignages vidéo de participants' },
         ],
       },
@@ -153,7 +153,7 @@ export const content = {
         role: 'Fondateur de Bâtisseur',
         body: [
           'Serujan a fondé Bâtisseur pour une raison simple : trop de gens achètent leur premier immeuble sans plan, et restent bloqués des années.',
-          'Il a créé la communauté Niveau 1 Bâtisseur et anime les conférences Bâtisseur à Montréal, avec une approche directe : la structure d’abord, les immeubles ensuite.',
+          'Il a créé la communauté privée Bâtisseur et anime les conférences Bâtisseur à Montréal, avec une approche directe : la structure d’abord, les immeubles ensuite.',
         ],
         quote: 'Les banques financent des structures, pas des immeubles.',
         cta: 'Découvre son histoire',
@@ -185,8 +185,8 @@ export const content = {
             a: 'Il n’y a pas de bonne réponse universelle. Ça dépend de ton budget, de si tu veux y habiter et du cashflow visé. On t’apprend à comparer les deux avec les bons chiffres.',
           },
           {
-            q: 'La communauté Niveau 1 Bâtisseur est vraiment gratuite?',
-            a: 'Oui. Tu rejoins la communauté sur Skool gratuitement, sans carte de crédit.',
+            q: 'Comment rejoindre la communauté privée Bâtisseur?',
+            a: 'L’accès est réservé aux membres. Remplis le formulaire de contact : l’équipe Bâtisseur te revient avec les détails et la prochaine étape pour toi.',
           },
           {
             q: 'Les conférences sont vraiment gratuites?',
@@ -263,7 +263,7 @@ export const content = {
       title: ['Apprends en personne. ', 'Repars avec un plan.'],
       lead: 'Nos conférences gratuites à Montréal te montrent comment acheter un premier immeuble à revenus : financement, évaluation, planification et erreurs à éviter. En personne, avec tes questions.',
       primary: 'Avertis-moi de la prochaine date',
-      secondary: 'Rejoins la communauté',
+      secondary: 'Parle avec l’équipe',
       heroAlt: 'Serujan Kaneshalingam sur scène à une conférence Bâtisseur',
       stats: [
         { value: '2', label: 'conférences gratuites à Montréal en 2026' },
@@ -362,7 +362,7 @@ export const content = {
     nav: {
       home: 'Home',
       program: 'Program',
-      community: 'Community',
+      community: 'Private community',
       events: 'Conferences',
       about: 'About',
       members: 'Member area',
@@ -389,7 +389,7 @@ export const content = {
       stats: [
         { value: '175', label: 'attendees at the October 4, 2026 conference' },
         { value: '2', label: 'free conferences in Montréal in 2026' },
-        { value: '250+', label: 'members in the free Niveau 1 Bâtisseur community' },
+        { value: '250+', label: 'members in the Bâtisseur private community' },
       ],
       idea: {
         kicker: 'The core idea',
@@ -439,10 +439,10 @@ export const content = {
           },
           {
             step: 'Step 2',
-            title: 'The Niveau 1 Bâtisseur community',
-            body: 'A private, free community on Skool to learn what to buy, what to avoid and how to structure your first property.',
-            cta: 'Join the community',
-            link: 'skool',
+            title: 'The Bâtisseur private community',
+            body: 'A members-only space to learn what to buy, what to avoid and how to structure your first property.',
+            cta: 'Request access',
+            link: 'bookCall',
           },
           {
             step: 'Step 3',
@@ -461,12 +461,12 @@ export const content = {
         ],
       },
       community: {
-        kicker: 'Free community',
-        title: 'Niveau 1 Bâtisseur',
-        body: 'Learn what to buy, what to avoid and how to structure your first property. A private, free community on Skool, created by Serujan Kaneshalingam.',
-        points: ['Free, no credit card', 'More than 250 members', 'Learn at your own pace'],
-        cta: 'Join the free community',
-        badge: 'On Skool',
+        kicker: 'Private community',
+        title: 'The Bâtisseur community',
+        body: 'Learn what to buy, what to avoid and how to structure your first property. A members-only space created by Serujan Kaneshalingam.',
+        points: ['Members-only access', 'More than 250 members', 'Our team guides you to join'],
+        cta: 'Request access',
+        badge: 'Private',
       },
       beliefs: {
         kicker: 'What we believe',
@@ -498,7 +498,7 @@ export const content = {
         items: [
           { value: '175', label: 'attendees at the October 4, 2026 conference' },
           { value: '300', label: 'seats at the Niveau 1 Bâtisseur conference, February 28, 2026' },
-          { value: '250+', label: 'members in the free Skool community' },
+          { value: '250+', label: 'members in the Bâtisseur private community' },
           { value: '7', label: 'video testimonials from attendees' },
         ],
       },
@@ -508,7 +508,7 @@ export const content = {
         role: 'Founder of Bâtisseur',
         body: [
           'Serujan founded Bâtisseur for a simple reason: too many people buy their first property without a plan, and stay stuck for years.',
-          'He created the Niveau 1 Bâtisseur community and leads the Bâtisseur conferences in Montréal, with a direct approach: structure first, properties second.',
+          'He created the Bâtisseur private community and leads the Bâtisseur conferences in Montréal, with a direct approach: structure first, properties second.',
         ],
         quote: 'Banks finance structures, not buildings.',
         cta: 'Read his story',
@@ -540,8 +540,8 @@ export const content = {
             a: 'There is no universal answer. It depends on your budget, whether you want to live there and the cash flow you aim for. We teach you to compare both with the right numbers.',
           },
           {
-            q: 'Is the Niveau 1 Bâtisseur community really free?',
-            a: 'Yes. You join the community on Skool for free, with no credit card.',
+            q: 'How do I join the Bâtisseur private community?',
+            a: 'Access is for members only. Fill out the contact form and the Bâtisseur team will get back to you with the details and your next step.',
           },
           {
             q: 'Are the conferences really free?',
@@ -618,7 +618,7 @@ export const content = {
       title: ['Learn in person. ', 'Leave with a plan.'],
       lead: 'Our free conferences in Montréal show you how to buy a first income property: financing, evaluation, planning and mistakes to avoid. In person, with your questions.',
       primary: 'Notify me of the next date',
-      secondary: 'Join the community',
+      secondary: 'Talk to our team',
       heroAlt: 'Serujan Kaneshalingam on stage at a Bâtisseur conference',
       stats: [
         { value: '2', label: 'free conferences in Montréal in 2026' },
