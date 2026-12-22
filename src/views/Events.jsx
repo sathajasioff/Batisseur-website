@@ -15,27 +15,34 @@ export default function Events() {
   const e = t.events
   return (
     <>
-      <section className="ev-hero">
+      <section className="ab-hero ev-hero2">
         <div className="wrap">
-          <div className="ev-hero-grid">
-            <div>
-              <h1 className="h1-wrap">
-                <span className="eyebrow"><span />{e.eyebrow}</span>
-                <span className="display">{e.title[0]}<em>{e.title[1]}</em></span>
-              </h1>
-              <p className="lead2">{e.lead}</p>
-              <div className="row-btns">
-                <Pill href={LINKS.nextEventList || book}>{e.primary}</Pill>
-                <Pill href={book} variant="light">{e.secondary}</Pill>
-              </div>
-            </div>
-            <div className="ev-hero-photos">
-              <img className="ev-ph-a" src={img('serujan-stage.jpg')} alt={e.heroAlt} />
-              <img className="ev-ph-b" src={img('award-premier-plex.jpg')} alt="" />
+          <div className="ab-hero-head">
+            <span className="ab-badge"><span className="ab-badge-dot" />{e.badge}</span>
+            <h1 className="ab-h1">
+              <span className="ab-h1-kicker">{e.eyebrow}</span>
+              <span className="ab-h1-title">{e.title[0]}<em>{e.title[1]}</em></span>
+            </h1>
+            <p className="ab-lead">{e.lead}</p>
+            <div className="row-btns center">
+              <Pill href={LINKS.nextEventList || book}>{e.primary}</Pill>
+              <Pill href={book} variant="light">{e.secondary}</Pill>
             </div>
           </div>
-          <div className="stats2 ev-stats">
-            {e.stats.map((s) => <div key={s.label}><strong>{s.value}</strong><span>{s.label}</span></div>)}
+          <div className="ab-gallery">
+            <figure className="ab-g-main">
+              <video src="/video/conference-loop.mp4" poster="/video/conference-loop-poster.jpg" autoPlay muted loop playsInline preload="metadata" aria-label={e.heroAlt} />
+              <a className="ev-watch" href="#video">
+                <span className="ev-watch-btn"><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z" fill="currentColor" /></svg></span>
+                <span><strong>{e.watch}</strong><small>1 min 21 s</small></span>
+              </a>
+              <figcaption className="ev-live"><span className="ev-live-dot" />{e.loopCaption}</figcaption>
+            </figure>
+            <img className="ab-g-a" src={img('award-premier-plex.jpg')} alt="" />
+            <img className="ab-g-b" src={img('conference-room.jpg')} alt={e.roomAlt} />
+          </div>
+          <div className="ab-stats">
+            {e.stats.map((st) => <div key={st.label}><strong>{st.value}</strong><span>{st.label}</span></div>)}
           </div>
         </div>
       </section>

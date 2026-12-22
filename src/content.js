@@ -259,6 +259,10 @@ export const content = {
       },
     },
     events: {
+      badge: '2 conférences · Montréal 2026',
+      watch: 'Regarder le film',
+      loopCaption: 'Conférence Bâtisseur à Montréal',
+      roomAlt: 'Salle pleine à une conférence Bâtisseur à Montréal',
       eyebrow: 'Conférences immobilières gratuites à Montréal',
       title: ['Apprends en personne. ', 'Repars avec un plan.'],
       lead: 'Nos conférences gratuites à Montréal te montrent comment acheter un premier immeuble à revenus : financement, évaluation, planification et erreurs à éviter. En personne, avec tes questions.',
@@ -669,6 +673,10 @@ export const content = {
       },
     },
     events: {
+      badge: '2 conferences · Montréal 2026',
+      watch: 'Watch the film',
+      loopCaption: 'Bâtisseur conference in Montréal',
+      roomAlt: 'A full room at a Bâtisseur conference in Montréal',
       eyebrow: 'Free real estate conferences in Montréal',
       title: ['Learn in person. ', 'Leave with a plan.'],
       lead: 'Our free conferences in Montréal show you how to buy a first income property: financing, evaluation, planning and mistakes to avoid. In person, with your questions.',
