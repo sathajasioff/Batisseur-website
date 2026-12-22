@@ -22,8 +22,8 @@ const PAGES = {
       description: 'Conférences gratuites à Montréal pour apprendre à acheter un duplex ou un triplex : financement, mise de fonds, erreurs à éviter. 175 participants en 2026.',
     },
     '/a-propos': {
-      title: 'Serujan Kaneshalingam, formateur en immobilier | Bâtisseur',
-      description: 'Rencontre Serujan Kaneshalingam, fondateur de Bâtisseur : formation pour acheter son premier immeuble à revenus à Montréal, avec un plan clair.',
+      title: 'À propos de Bâtisseur, fondé à Montréal en 2026',
+      description: 'Bâtisseur, formation pour acheter son premier plex à Montréal, fondée en 2026 par Serujan Kaneshalingam : notre histoire, nos conférences et notre approche.',
     },
   },
   en: {
@@ -40,8 +40,8 @@ const PAGES = {
       description: 'Free conferences in Montréal to learn how to buy a duplex or triplex: financing, down payment, mistakes to avoid. 175 attendees in 2026.',
     },
     '/a-propos': {
-      title: 'Serujan Kaneshalingam, Real Estate Educator | Bâtisseur',
-      description: 'Meet Serujan Kaneshalingam, founder of Bâtisseur: education to buy your first income property in Montréal, with a clear plan.',
+      title: 'About Bâtisseur, Founded in Montréal in 2026',
+      description: 'Bâtisseur, education to buy your first plex in Montréal, founded in 2026 by Serujan Kaneshalingam: our story, our conferences and our approach.',
     },
   },
 }
@@ -82,6 +82,8 @@ const PERSON_ID = `${SITE_URL}/#serujan`
 
 const organization = () => ({
   '@type': 'EducationalOrganization',
+  foundingDate: '2026',
+  foundingLocation: 'Montréal, QC',
   '@id': ORG_ID,
   name: 'Bâtisseur',
   alternateName: 'Bâtisseur Immo',

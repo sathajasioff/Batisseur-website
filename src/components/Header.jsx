@@ -24,10 +24,13 @@ export default function Header() {
   }, [])
 
   const onHome = pathname === home
+  const anchor = ([h, label]) => h === '#a-propos'
+    ? { href: lp('/a-propos'), label, page: true }
+    : { href: onHome ? h : `${home}${h}`, label }
   const items = [
-    ...L.nav.slice(0, 4).map(([h, label]) => ({ href: onHome ? h : `${home}${h}`, label })),
+    ...L.nav.slice(0, 4).map(anchor),
     { href: lp('/conferences'), label: t.nav.events, page: true },
-    ...L.nav.slice(4).map(([h, label]) => ({ href: onHome ? h : `${home}${h}`, label })),
+    ...L.nav.slice(4).map(anchor),
   ]
   const render = (cls) => items.map((it) => (
     <Link key={it.href} href={it.href} className={`${cls} ${it.page && pathname === it.href ? 'active' : ''}`} onClick={() => setOpen(false)}>

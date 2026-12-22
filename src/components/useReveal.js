@@ -6,7 +6,7 @@ import { usePathname } from 'next/navigation'
 // Cards in the same grid get a small stagger. Respects reduced motion.
 const SELECTOR = [
   '.sec-head > *', '.about2-photo', '.about2-text', '.stats2 > div',
-  '.exp-card', '.step', '.cmp-col', '.tier', '.award', '.case', '.film',
+  '.exp-card', '.step', '.cmp-col', '.tier', '.award', '.case', '.film', '.tl-item', '.belief',
   '.founder2-photo', '.founder2 > div > *', '.cta2', '.faq2-item', '.faq-side',
   '.closing > *', '.ev-hero-photos', '.marquee-wrap',
   '.page-hero .container > *', '.card', '.pillar', '.timeline li', '.included li',
