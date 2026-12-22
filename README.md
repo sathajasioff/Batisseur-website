@@ -48,3 +48,19 @@ In Vercel: `NEXT_PUBLIC_SITE_URL`.
 
 ## Copy rules
 Québec French, always « tu ». Never promise returns, financing approval, passive income or income figures; never say risk-free or no money down. Member results shown with the "not guaranteed or typical" note.
+
+## Deploy on Railway
+
+The app runs as a normal Next.js server (`npm run build`, then `npm start`).
+`npm start` listens on `0.0.0.0` and on the `PORT` that Railway provides.
+
+1. On railway.com: **New Project → Deploy from GitHub repo →** `sathajasioff/Batisseur-website`.
+2. Service **Variables**: add `NEXT_PUBLIC_SITE_URL` = the site's public URL, with no slash at the end
+   (for example `https://batisseur-website-production.up.railway.app`, or the custom domain later).
+   It is read at build time, so redeploy after you change it.
+3. Service **Settings → Networking → Generate Domain** to get a public URL.
+4. Custom domain: **Settings → Networking → Custom Domain**, then add the CNAME record Railway shows at your DNS provider.
+   Update `NEXT_PUBLIC_SITE_URL` to the custom domain and redeploy.
+
+Every push to `main` redeploys automatically.
+
