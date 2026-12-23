@@ -6,9 +6,9 @@ export const landing = {
   fr: {
     nav: [
       ['#a-propos', 'À propos'],
-      ['#expertise', 'Expertise'],
-      ['#temoignages', 'Témoignages'],
+      ['#methode', 'Notre méthode'],
       ['#programmes', 'Programmes'],
+      ['#temoignages', 'Témoignages'],
       ['#faq', 'FAQ'],
     ],
     hero: {
@@ -133,12 +133,13 @@ export const landing = {
       ],
     },
     founder: {
-      kicker: 'Ton formateur',
-      title: ['Serujan ', 'Kaneshalingam.'],
+      kicker: 'Le fondateur',
+      title: ['Une école née de ', 'l’expérience du terrain.'],
       role: 'Fondateur de Bâtisseur',
       body: [
-        'Serujan a fondé Bâtisseur pour aider les gens à acheter leur premier immeuble avec un plan, plutôt qu’au hasard d’un deal.',
-        'Il a créé la communauté privée Bâtisseur et anime les conférences Bâtisseur à Montréal, avec une approche directe : la structure d’abord, les immeubles ensuite.',
+        'Courtier hypothécaire depuis 2016, prêteur privé et entrepreneur, Serujan accompagne des projets de financement résidentiel et commercial depuis plus de dix ans.',
+        'Au fil de sa carrière, il a constaté que de nombreux investisseurs ont l’ambition d’avancer, mais ne disposent pas toujours de la structure financière, des connaissances ou des ressources nécessaires pour concrétiser leurs projets.',
+        'C’est de ce constat qu’est né Bâtisseur : une école qui rapproche l’éducation immobilière de la réalité des transactions, avec une vision à long terme et une approche humaine.',
       ],
       quote: 'Ton premier immeuble détermine tout. Commence par la structure, pas par les deals.',
       cite: 'Serujan Kaneshalingam, fondateur',
@@ -179,9 +180,9 @@ export const landing = {
   en: {
     nav: [
       ['#a-propos', 'About'],
-      ['#expertise', 'Expertise'],
-      ['#temoignages', 'Testimonials'],
+      ['#methode', 'Our method'],
       ['#programmes', 'Programs'],
+      ['#temoignages', 'Testimonials'],
       ['#faq', 'FAQ'],
     ],
     hero: {
@@ -306,12 +307,13 @@ export const landing = {
       ],
     },
     founder: {
-      kicker: 'Your trainer',
-      title: ['Serujan ', 'Kaneshalingam.'],
+      kicker: 'The founder',
+      title: ['A school born from ', 'real-world experience.'],
       role: 'Founder of Bâtisseur',
       body: [
-        'Serujan founded Bâtisseur to help people buy their first property with a plan, rather than chasing a deal.',
-        'He created the Bâtisseur private community and leads the Bâtisseur conferences in Montréal, with a direct approach: structure first, properties second.',
+        'A mortgage broker since 2016, private lender and entrepreneur, Serujan has supported residential and commercial financing projects for more than ten years.',
+        'Over his career, he saw that many investors have the ambition to move forward, but don’t always have the financial structure, knowledge or resources to make their projects happen.',
+        'That is how Bâtisseur was born: a school that brings real estate education closer to the reality of transactions, with a long-term vision and a human approach.',
       ],
       quote: 'Your first property shapes everything. Start with the structure, not the deals.',
       cite: 'Serujan Kaneshalingam, founder',

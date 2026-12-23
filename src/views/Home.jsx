@@ -8,6 +8,8 @@ import { Arrow, Check } from '../components/ui.jsx'
 import Icon from '../components/Icon.jsx'
 import Voices from '../components/Voices.jsx'
 import GhlForm from '../components/GhlForm.jsx'
+import WealthSim from '../components/WealthSim.jsx'
+import { homeV2 } from '../home-v2.js'
 
 const img = (name) => `/img/${name}`
 
@@ -32,6 +34,7 @@ export default function Home() {
   const { book, lp } = useLang()
   const { t, lang } = useLang()
   const L = landing[lang]
+  const H = homeV2[lang]
 
   return (
     <>
@@ -94,92 +97,150 @@ export default function Home() {
         </div>
       </section>
 
+      {/* Wealth simulator */}
+      <section className="sec hv-wealth" id="patrimoine">
+        <div className="wrap">
+          <div className="sec-head">
+            <div><Eyebrow>{H.wealth.kicker}</Eyebrow><Title parts={H.wealth.title} /></div>
+            <p>{H.wealth.lead}</p>
+          </div>
+          <WealthSim lang={lang} />
+        </div>
+      </section>
+
       {/* About */}
       <section className="sec" id="a-propos">
-        <div className="wrap about2">
+        <div className="wrap hv-split">
+          <figure className="hv-image-panel">
+            <img src={img('serujan-stage.jpg')} alt={H.about.photoAlt} loading="lazy" />
+            <figcaption className="hv-image-tag">{H.about.tag}</figcaption>
+          </figure>
           <div>
-            <Eyebrow>{L.about.kicker}</Eyebrow>
-            <Title parts={L.about.title} />
-            <img className="about2-photo" src={img('serujan-stage.jpg')} alt={L.about.photoAlt} loading="lazy" />
-          </div>
-          <div className="about2-text">
-            <h3>{L.about.statement}</h3>
-            <p>{L.about.body}</p>
-            <a className="pill pill-light" href="#formateur" onClick={(e) => { e.preventDefault(); document.getElementById('formateur')?.scrollIntoView({ behavior: 'smooth' }) }}>
-              {L.about.link}<span className="pill-ico"><Arrow /></span>
-            </a>
+            <Eyebrow>{H.about.kicker}</Eyebrow>
+            <Title parts={H.about.title} />
+            <p className="hv-intro">{H.about.intro}</p>
+            {H.about.body.map((p) => <p className="hv-p" key={p}>{p}</p>)}
+            <a className="hv-textlink" href="#methode">{H.about.link}</a>
           </div>
         </div>
-        <div className="wrap stats2">
-          {L.about.stats.map((s) => (
-            <div key={s.label}><strong>{s.value}</strong><span>{s.label}</span></div>
-          ))}
+      </section>
+
+      {/* Positioning (Venn) */}
+      <section className="sec hv-band" id="difference">
+        <div className="wrap hv-split">
+          <div>
+            <Eyebrow>{H.positioning.kicker}</Eyebrow>
+            <Title parts={H.positioning.title} />
+            <p className="hv-intro">{H.positioning.intro}</p>
+            <p className="hv-p">{H.positioning.body}</p>
+            <div className="hv-points">
+              {H.positioning.points.map((pt) => (
+                <div key={pt.key}><span className={`hv-dot ${pt.key}`} /><div><strong>{pt.title}</strong><span>{pt.body}</span></div></div>
+              ))}
+            </div>
+            <a className="hv-textlink" href="#methode">{H.positioning.link}</a>
+          </div>
+          <div className="hv-venn-card">
+            <Venn labels={H.positioning.venn} aria={H.positioning.vennLabel} />
+            <p>{H.positioning.caption}</p>
+          </div>
         </div>
       </section>
 
       {/* Expertise */}
-      <section className="sec sec-alt" id="expertise">
+      <section className="sec hv-band-2" id="expertise">
         <div className="wrap">
           <div className="sec-head">
-            <div><Eyebrow>{L.expertise.kicker}</Eyebrow><Title parts={L.expertise.title} /></div>
-            <p>{L.expertise.lead}</p>
+            <div><Eyebrow>{H.expertise.kicker}</Eyebrow><Title parts={H.expertise.title} /></div>
+            <p>{H.expertise.lead}</p>
           </div>
-          <div className="exp-grid">
-            {L.expertise.items.map((it, i) => (
-              <article className="exp-card" key={it.title}>
-                <div className="exp-top"><span className="exp-ico"><Icon name={it.icon} /></span><span className="exp-n">0{i + 1}</span></div>
-                <h3>{it.title}</h3>
-                <p>{it.body}</p>
-              </article>
-            ))}
-            <article className="exp-card exp-callout">
-              <img src={img('serujan-pointing.jpg')} alt="" loading="lazy" />
-              <div>
-                <p className="exp-k">{L.expertise.callout.kicker}</p>
-                <h3>{L.expertise.callout.title}</h3>
-                <Pill href={LINKS.calculator || book} variant="light">{L.expertise.callout.cta}</Pill>
-              </div>
-            </article>
+          <div className="hv-expert-grid">
+            {H.expertise.items.map((x) => <article className="hv-expert" key={x.title}><h3>{x.title}</h3><p>{x.body}</p></article>)}
           </div>
         </div>
       </section>
 
-      {/* Approach (dark) */}
-      <section className="sec sec-dark" id="methode">
+      {/* Method */}
+      <section className="sec" id="methode">
         <div className="wrap">
           <div className="sec-head">
-            <div><Eyebrow light>{L.approach.kicker}</Eyebrow><Title parts={L.approach.title} /></div>
-            <p>{L.approach.lead}</p>
+            <div><Eyebrow>{H.method.kicker}</Eyebrow><Title parts={H.method.title} /></div>
+            <p>{H.method.lead}</p>
           </div>
-          <div className="steps">
-            {L.approach.steps.map((s, i) => (
-              <article className="step" key={s.title}>
-                <span className="step-n">0{i + 1}</span>
-                <h3>{s.title}</h3>
-                <p>{s.body}</p>
-                <div className="step-take"><small>{L.approach.takeaway}</small><span>{s.take}</span></div>
+          <div className="hv-pillars">
+            {H.method.pillars.map((p, i) => (
+              <article className="hv-pillar" key={p.stage}>
+                <span className="hv-n">0{i + 1}</span>
+                <span className="hv-stage">{p.stage}</span>
+                <h3>{p.title[0]}<br />{p.title[1]}</h3>
+                <p>{p.body}</p>
+                <div className="hv-takeaway"><small>{H.method.goal}</small><strong>{p.goal}</strong></div>
               </article>
             ))}
           </div>
-          <div className="center"><Pill href={book} variant="green">{L.approach.cta}</Pill></div>
+          <div className="hv-method-bottom">
+            <p><strong>{H.method.philosophyLabel}</strong> {H.method.philosophy}</p>
+            <a className="pill pill-light" href="#programmes">{H.method.cta}<span className="pill-ico"><Arrow /></span></a>
+          </div>
         </div>
       </section>
 
-      {/* Comparison */}
-      <section className="sec">
+      {/* Audience */}
+      <section className="sec hv-band-2" id="pour-qui">
         <div className="wrap">
-          <div className="sec-head center-head">
-            <div><Eyebrow>{L.compare.kicker}</Eyebrow><Title parts={L.compare.title} /></div>
+          <div className="sec-head">
+            <div><Eyebrow>{H.audience.kicker}</Eyebrow><Title parts={H.audience.title} /></div>
+            <p>{H.audience.lead}</p>
           </div>
-          <div className="compare">
-            <div className="cmp-col">
-              <h3>{L.compare.left}</h3>
-              <ul>{L.compare.rows.map((r) => <li key={r[0]}><Check ok={false} />{r[0]}</li>)}</ul>
-            </div>
-            <div className="cmp-col is-us">
-              <div className="cmp-head"><h3>{L.compare.right}</h3><span>{L.compare.badge}</span></div>
-              <ul>{L.compare.rows.map((r) => <li key={r[1]}><Check />{r[1]}</li>)}</ul>
-            </div>
+          <div className="hv-audience">
+            {H.audience.items.map((a) => (
+              <article key={a.label}>
+                <span className="hv-aud-label">{a.label}</span>
+                <h3>{a.title}</h3>
+                <p>{a.body}</p>
+                <a className="hv-textlink" href={a.to === '#contact' ? book : a.to}>{a.link}</a>
+              </article>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Programs */}
+      <section className="sec" id="programmes">
+        <div className="wrap">
+          <div className="sec-head">
+            <div><Eyebrow>{H.programs.kicker}</Eyebrow><Title parts={H.programs.title} /></div>
+            <p>{H.programs.lead}</p>
+          </div>
+          <div className="hv-programs">
+            {H.programs.items.map((pr) => (
+              <article className={`hv-program ${pr.feature ? 'is-feature' : ''}`} key={pr.title}>
+                <div className="hv-program-photo"><img src={img(pr.img)} alt={pr.alt} loading="lazy" /></div>
+                <div className="hv-program-copy">
+                  <p className="hv-program-type">{pr.type}</p>
+                  <h3>{pr.title}</h3>
+                  <p>{pr.body}</p>
+                  {pr.page
+                    ? <Link className="hv-btn" href={lp(pr.page)}>{pr.cta}</Link>
+                    : <a className={`hv-btn ${pr.feature ? 'is-green' : ''}`} href={book}>{pr.cta}</a>}
+                </div>
+              </article>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Ecosystem (dark) */}
+      <section className="sec hv-eco">
+        <div className="wrap hv-split">
+          <div>
+            <Eyebrow light>{H.ecosystem.kicker}</Eyebrow>
+            <Title parts={H.ecosystem.title} />
+            <p className="hv-intro">{H.ecosystem.intro}</p>
+            <p className="hv-p">{H.ecosystem.body}</p>
+          </div>
+          <div className="hv-resources">
+            {H.ecosystem.items.map((r) => <div key={r.title}><strong>{r.title}</strong><span>{r.body}</span></div>)}
           </div>
         </div>
       </section>
@@ -196,32 +257,6 @@ export default function Home() {
           </div>
           <Awards A={t.events.awards} />
           <div className="center"><Pill to="/conferences" variant="light">{t.nav.events}</Pill></div>
-        </div>
-      </section>
-
-      {/* Services / programs */}
-      <section className="sec" id="programmes">
-        <div className="wrap">
-          <div className="sec-head center-head">
-            <div><Eyebrow>{L.services.kicker}</Eyebrow><Title parts={L.services.title} /></div>
-            <p>{L.services.lead}</p>
-          </div>
-          <div className="tiers">
-            {L.services.tiers.map((tier, i) => (
-              <article className={`tier ${tier.featured ? 'is-featured' : ''}`} key={tier.name}>
-                <div className="tier-top">
-                  <span className="tier-n">0{i + 1}</span>
-                  {tier.featured ? <span className="tier-pop">{L.services.popular}</span> : <span className="tier-tag">{tier.tag}</span>}
-                </div>
-                <h3>{tier.name}</h3>
-                <p>{tier.body}</p>
-                <ul>{tier.items.map((x) => <li key={x}><Check />{x}</li>)}</ul>
-                {tier.to
-                  ? <Pill to={tier.to} variant={tier.featured ? 'green' : 'dark'}>{tier.cta}</Pill>
-                  : <Pill href={book} variant={tier.featured ? 'green' : 'dark'}>{tier.cta}</Pill>}
-              </article>
-            ))}
-          </div>
         </div>
       </section>
 
@@ -359,5 +394,23 @@ export function FinalCta({ title, body, cta }) {
         </div>
       </div>
     </section>
+  )
+}
+
+function Venn({ labels, aria }) {
+  return (
+    <svg className="hv-venn" viewBox="0 0 520 470" role="img" aria-label={aria}>
+      <circle cx="190" cy="165" r="140" fill="#619bc3" fillOpacity=".22" stroke="#619bc3" strokeWidth="1.5" />
+      <circle cx="330" cy="165" r="140" fill="#469f43" fillOpacity=".24" stroke="#469f43" strokeWidth="1.5" />
+      <circle cx="260" cy="285" r="140" fill="#c89b4f" fillOpacity=".24" stroke="#c89b4f" strokeWidth="1.5" />
+      <text x="160" y="128" textAnchor="middle" className="v-t v-edu"><tspan x="160">{labels[0][0]}</tspan><tspan x="160" dy="22">{labels[0][1]}</tspan></text>
+      <text x="362" y="128" textAnchor="middle" className="v-t v-fin"><tspan x="362">{labels[1][0]}</tspan><tspan x="362" dy="22">{labels[1][1]}</tspan></text>
+      <text x="260" y="352" textAnchor="middle" className="v-t v-ter"><tspan x="260">{labels[2][0]}</tspan><tspan x="260" dy="22">{labels[2][1]}</tspan></text>
+      <g transform="translate(196 186)">
+        <rect width="128" height="50" rx="12" fill="#122016" />
+        <rect x="16" y="15" width="7" height="20" rx="1" fill="#0b8f06" />
+        <text x="76" y="31" textAnchor="middle" className="v-brand">BÂTISSEUR</text>
+      </g>
+    </svg>
   )
 }
