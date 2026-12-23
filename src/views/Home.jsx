@@ -68,7 +68,6 @@ export default function Home() {
           <div className="hero3-visual">
             <div className="hero3-glow" aria-hidden="true" />
             <img className="hero3-person" src={img('serujan-suit-cutout.webp')} alt={H.hero.photoAlt} fetchPriority="high" width="896" height="1092" />
-            <div className="float h3-pill">{L.hero.cards.pill} <span aria-hidden="true">★</span></div>
             <div className="float h3-note"><i /><div><strong>{H.hero.note}</strong><small>{H.hero.noteSub}</small></div></div>
             <div className="float h3-name"><strong>Serujan Kaneshalingam</strong><small>{H.hero.caption}</small></div>
           </div>
