@@ -96,9 +96,9 @@ export const homeV2 = {
       title: ['Trois façons ', 'd’avancer avec nous.'],
       lead: 'Découvre l’univers Bâtisseur à ton rythme. Commence par te former, entoure-toi des bonnes personnes et approfondis ton projet avec un accompagnement structuré.',
       items: [
-        { type: 'Apprendre · En personne', title: 'Conférences Bâtisseur', body: 'Des rencontres à Montréal pour comprendre les fondamentaux de l’investissement, découvrir des stratégies concrètes et échanger avec des experts et des investisseurs.', cta: 'Voir les conférences', page: '/conferences', img: 'serujan-stage.jpg', alt: 'Conférence Bâtisseur à Montréal' },
-        { type: 'Échanger · Communauté privée', title: 'Communauté Bâtisseur', body: 'Un espace pour avancer avec d’autres investisseurs, partager tes expériences, approfondir tes connaissances et rester connecté à une communauté qui passe à l’action.', cta: 'Découvrir la communauté', img: 'award-premier-plex.jpg', alt: 'Membre de la communauté Bâtisseur reconnu sur scène' },
-        { type: 'Construire · Accompagnement', title: 'Bâtisseur Blueprint', body: 'Le parcours complet pour structurer ton financement, analyser des opportunités et préparer tes acquisitions. Une approche de formation et d’accompagnement pensée pour bâtir ton portefeuille.', cta: 'Découvrir le Blueprint', img: 'serujan-pointing.jpg', alt: 'Serujan pendant une présentation immobilière', feature: true },
+        { type: 'Apprendre · En personne', title: 'Conférences Bâtisseur', body: 'Des rencontres à Montréal pour comprendre les fondamentaux de l’investissement, découvrir des stratégies concrètes et échanger avec des experts et des investisseurs.', cta: 'Voir les conférences', page: '/conferences', pos: 'center 30%', img: 'serujan-stage.jpg', alt: 'Conférence Bâtisseur à Montréal' },
+        { type: 'Échanger · Communauté privée', title: 'Communauté Bâtisseur', body: 'Un espace pour avancer avec d’autres investisseurs, partager tes expériences, approfondir tes connaissances et rester connecté à une communauté qui passe à l’action.', cta: 'Découvrir la communauté', pos: 'center 0%', img: 'award-premier-plex.jpg', alt: 'Membre de la communauté Bâtisseur reconnu sur scène' },
+        { type: 'Construire · Accompagnement', title: 'Bâtisseur Blueprint', body: 'Le parcours complet pour structurer ton financement, analyser des opportunités et préparer tes acquisitions. Une approche de formation et d’accompagnement pensée pour bâtir ton portefeuille.', cta: 'Découvrir le Blueprint', pos: 'center 6%', img: 'serujan-pointing.jpg', alt: 'Serujan pendant une présentation immobilière', feature: true },
       ],
     },
     ecosystem: {
@@ -210,9 +210,9 @@ export const homeV2 = {
       title: ['Three ways ', 'to move forward with us.'],
       lead: 'Discover Bâtisseur at your own pace. Start by learning, surround yourself with the right people and go deeper with structured coaching.',
       items: [
-        { type: 'Learn · In person', title: 'Bâtisseur conferences', body: 'Events in Montréal to understand the fundamentals of investing, discover concrete strategies and connect with experts and investors.', cta: 'See the conferences', page: '/conferences', img: 'serujan-stage.jpg', alt: 'Bâtisseur conference in Montréal' },
-        { type: 'Connect · Private community', title: 'Bâtisseur community', body: 'A space to move forward with other investors, share your experiences, deepen your knowledge and stay connected to a community that takes action.', cta: 'Discover the community', img: 'award-premier-plex.jpg', alt: 'Bâtisseur community member recognized on stage' },
-        { type: 'Build · Coaching', title: 'Bâtisseur Blueprint', body: 'The complete path to structure your financing, analyze opportunities and prepare your acquisitions. Education and coaching designed to build your portfolio.', cta: 'Discover the Blueprint', img: 'serujan-pointing.jpg', alt: 'Serujan during a real estate presentation', feature: true },
+        { type: 'Learn · In person', title: 'Bâtisseur conferences', body: 'Events in Montréal to understand the fundamentals of investing, discover concrete strategies and connect with experts and investors.', cta: 'See the conferences', page: '/conferences', pos: 'center 30%', img: 'serujan-stage.jpg', alt: 'Bâtisseur conference in Montréal' },
+        { type: 'Connect · Private community', title: 'Bâtisseur community', body: 'A space to move forward with other investors, share your experiences, deepen your knowledge and stay connected to a community that takes action.', cta: 'Discover the community', pos: 'center 0%', img: 'award-premier-plex.jpg', alt: 'Bâtisseur community member recognized on stage' },
+        { type: 'Build · Coaching', title: 'Bâtisseur Blueprint', body: 'The complete path to structure your financing, analyze opportunities and prepare your acquisitions. Education and coaching designed to build your portfolio.', cta: 'Discover the Blueprint', pos: 'center 6%', img: 'serujan-pointing.jpg', alt: 'Serujan during a real estate presentation', feature: true },
       ],
     },
     ecosystem: {

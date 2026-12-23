@@ -198,7 +198,7 @@ export default function Home() {
           <div className="hv-programs">
             {H.programs.items.map((pr) => (
               <article className={`hv-program ${pr.feature ? 'is-feature' : ''}`} key={pr.title}>
-                <div className="hv-program-photo"><img src={img(pr.img)} alt={pr.alt} loading="lazy" /></div>
+                <div className="hv-program-photo"><img src={img(pr.img)} alt={pr.alt} loading="lazy" style={{ objectPosition: pr.pos }} /></div>
                 <div className="hv-program-copy">
                   <p className="hv-program-type">{pr.type}</p>
                   <h3>{pr.title}</h3>
