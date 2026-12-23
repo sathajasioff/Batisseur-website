@@ -39,24 +39,21 @@ export default function Home() {
   return (
     <>
       {/* Hero */}
-      <section className="hero3">
+      <section className="hero3 hero3-v2">
         <div className="hero3-panel">
           <div className="hero2-copy">
             <Link className="badge" href={lp('/conferences')}>
               <b>{L.hero.badge}</b>{L.hero.badgeText}
             </Link>
             <h1 className="h1-wrap">
-              <span className="eyebrow"><span />{L.hero.h1}</span>
-              <span className="display">{L.hero.title[0]}<em>{L.hero.title[1]}</em></span>
+              <span className="eyebrow"><span />{H.hero.eyebrow}</span>
+              <span className="display">{H.hero.title[0]}<em>{H.hero.title[1]}</em></span>
             </h1>
-            <p className="lead2">{L.hero.lead}</p>
+            <p className="lead2">{H.hero.lead}</p>
             <div className="row-btns">
-              <Pill href={book}>{L.hero.primary}</Pill>
-              <Pill to="/conferences" variant="light">{L.hero.secondary}</Pill>
+              <a className="pill pill-dark" href="#methode">{H.hero.primary}<span className="pill-ico"><Arrow /></span></a>
+              <a className="pill pill-light" href="#programmes">{H.hero.secondary}<span className="pill-ico"><Arrow /></span></a>
             </div>
-            <ul className="checks">
-              {L.hero.checks.map((c) => <li key={c}><Check />{c}</li>)}
-            </ul>
             <div className="hero2-proof">
               <div className="faces">
                 <img src={img('award-premier-plex.jpg')} alt="" />
@@ -64,35 +61,22 @@ export default function Home() {
                 <img src={img('award-capital-200k.jpg')} alt="" />
                 <img src={img('award-transformation.jpg')} alt="" />
               </div>
-              <div><strong>{L.hero.proofValue}</strong><span>{L.hero.proofText}</span></div>
+              <div><strong>{H.hero.members}</strong><span>{H.hero.membersSub}</span></div>
             </div>
           </div>
 
           <div className="hero3-visual">
             <div className="hero3-glow" aria-hidden="true" />
-            <img className="hero3-person" src={img('serujan-cutout.webp')} alt={L.hero.photoAlt} fetchPriority="high" width="746" height="1300" />
+            <img className="hero3-person" src={img('serujan-suit-cutout.webp')} alt={H.hero.photoAlt} fetchPriority="high" width="896" height="1092" />
             <div className="float h3-pill">{L.hero.cards.pill} <span aria-hidden="true">★</span></div>
-            <div className="float h3-score">
-              <div className="f-head"><span>{L.hero.cards.score.title}</span><em>{L.hero.cards.score.tag}</em></div>
-              <div className="h3-progress"><i /></div>
-              <ul>{L.hero.cards.score.rows.map((r, i) => <li key={r} className={i === 2 ? 'is-todo' : ''}><span className="dot" />{r}</li>)}</ul>
-            </div>
-            <div className="float h3-path">
-              <div className="f-head"><span>{L.hero.cards.path.title}</span><em>{L.hero.cards.path.tag}</em></div>
-              <div className="f-bars">{[38, 52, 44, 66, 58, 92].map((h, i) => <i key={i} style={{ height: `${h}%` }} />)}</div>
-              <p>↗ {L.hero.cards.path.label}</p>
-            </div>
+            <div className="float h3-note"><i /><div><strong>{H.hero.note}</strong><small>{H.hero.noteSub}</small></div></div>
+            <div className="float h3-name"><strong>Serujan Kaneshalingam</strong><small>{H.hero.caption}</small></div>
           </div>
         </div>
 
         <div className="wrap">
-          <div className="hero3-bar">
-            <p className="hero3-bar-label"><span aria-hidden="true">✦</span>{L.marqueeLabel}</p>
-            <div className="marquee" aria-hidden="true">
-              <div className="marquee-track">
-                {[...L.marquee, ...L.marquee].map((m, i) => <span key={i}>{m}<b>◆</b></span>)}
-              </div>
-            </div>
+          <div className="hv-trust" role="region" aria-label={lang === 'fr' ? 'Bâtisseur en chiffres' : 'Bâtisseur in numbers'}>
+            {H.trust.map((st) => <div key={st.label}><strong>{st.value}</strong><span>{st.label}</span></div>)}
           </div>
         </div>
       </section>
@@ -406,11 +390,12 @@ function Venn({ labels, aria }) {
       <text x="160" y="128" textAnchor="middle" className="v-t v-edu"><tspan x="160">{labels[0][0]}</tspan><tspan x="160" dy="22">{labels[0][1]}</tspan></text>
       <text x="362" y="128" textAnchor="middle" className="v-t v-fin"><tspan x="362">{labels[1][0]}</tspan><tspan x="362" dy="22">{labels[1][1]}</tspan></text>
       <text x="260" y="352" textAnchor="middle" className="v-t v-ter"><tspan x="260">{labels[2][0]}</tspan><tspan x="260" dy="22">{labels[2][1]}</tspan></text>
-      <g transform="translate(196 186)">
-        <rect width="128" height="50" rx="12" fill="#122016" />
-        <rect x="16" y="15" width="7" height="20" rx="1" fill="#0b8f06" />
-        <text x="76" y="31" textAnchor="middle" className="v-brand">BÂTISSEUR</text>
-      </g>
+      <defs>
+        <filter id="vShadow" x="-50%" y="-50%" width="200%" height="200%"><feDropShadow dx="0" dy="6" stdDeviation="8" floodColor="#122016" floodOpacity=".22" /></filter>
+      </defs>
+      <circle cx="260" cy="211" r="34" fill="#122016" filter="url(#vShadow)" />
+      <circle cx="260" cy="211" r="34" fill="none" stroke="#fff" strokeOpacity=".9" strokeWidth="3" />
+      <image href="/logo-mark.png" x="251" y="188" width="18" height="46" preserveAspectRatio="xMidYMid meet" />
     </svg>
   )
 }
